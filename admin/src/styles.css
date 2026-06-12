@@ -1,0 +1,234 @@
+/* --- Tokens (mirror the public site) --- */
+:root {
+  --green: #0d6332;
+  --green-bright: #47ae33;
+  --green-tint: #e9f3eb;
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --line-soft: #efefef;
+  --surface: #f5f5f0;
+  --bg: #fafaf7;
+  --danger: #c0392b;
+  --warn: #c08a1e;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Alexandria", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+
+a { color: var(--green); text-decoration: none; cursor: pointer; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--line); background: white; color: var(--ink);
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  transition: background .12s ease, border-color .12s ease, transform .05s ease;
+}
+button:hover { background: var(--surface); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--green); color: white; border-color: var(--green); }
+button.primary:hover { background: #094a25; }
+button.danger { background: var(--danger); color: white; border-color: var(--danger); }
+button.ghost { background: transparent; }
+/* ghost+primary (e.g. the selected media tag/filter pill): without this the
+   later .ghost{background:transparent} wins over .primary's green at equal
+   specificity, leaving white text on the white card. Bump specificity. */
+button.ghost.primary { background: var(--green); color: #fff; border-color: var(--green); }
+button.ghost.primary:hover { background: #094a25; }
+
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=number], input[type=url], select, textarea {
+  font-family: var(--font); font-size: 14px;
+  width: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 8px 10px; background: white; color: var(--ink);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+
+label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+
+/* --- Layout shell --- */
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+.sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+.sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+.sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.sidebar__nav { padding: 16px 0; }
+.sidebar__section {
+  padding: 14px 24px 6px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted);
+}
+.sidebar__sublabel {
+  padding: 8px 24px 4px;
+  font-size: 11px; font-weight: 600; letter-spacing: .04em;
+  color: var(--muted); opacity: .75;
+}
+.sidebar__sep {
+  border: 0; border-top: 1px solid var(--line-soft);
+  margin: 10px 24px;
+}
+.sidebar__link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px; font-weight: 600; font-size: 14px;
+  color: var(--ink); text-decoration: none;
+  border-left: 3px solid transparent;
+}
+.sidebar__link:hover { background: var(--surface); text-decoration: none; }
+.sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+.sidebar__footer { position: absolute; bottom: 24px; left: 0; right: calc(100% - 240px); padding: 0 24px; }
+.sidebar__user { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+/* overflow-x: clip (not hidden) so it clips wide content WITHOUT becoming a
+   scroll container — `hidden` would force overflow-y:auto and silently break
+   position:sticky descendants (e.g. the Media library filter sidebar). */
+.main { padding: 28px 36px; min-width: 0; overflow-x: clip; }
+.page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+.page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+.page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+
+/* --- Cards / panels --- */
+.card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+.card + .card { margin-top: 16px; }
+
+/* --- Tables --- */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.table tr:hover td { background: var(--bg); }
+.table .actions { white-space: nowrap; text-align: right; }
+
+/* --- Pagina Filtri: 3 pannelli (Marchi/Categorie/Etichette) ----------------
+   Su area larga restano affiancati (3 colonne). Su area STRETTA, invece di
+   schiacciare le tabelle interne, diventano uno SLIDER orizzontale a scroll-snap
+   (ogni pannello resta a larghezza comoda, si scorre lateralmente con
+   swipe/trackpad). La soglia è una @container query sulla larghezza REALE
+   dell'area pannelli (.filtri-wrap = container), così è indipendente dalla
+   sidebar e dal viewport. */
+.filtri-wrap { container-type: inline-size; }
+.filtri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+@container (max-width: 1040px) {
+  .filtri-grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(86cqi, 380px);   /* ~un pannello + "peek" del successivo */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 2px;
+    padding-bottom: 10px;                     /* spazio per la scrollbar */
+    /* aggancio fisico dello scroll alla riga di pannelli */
+    overscroll-behavior-x: contain;
+  }
+  .filtri-grid > .card { scroll-snap-align: start; }
+  /* scrollbar sottile e visibile (segnala che è scorrevole) */
+  .filtri-grid { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .filtri-grid::-webkit-scrollbar { height: 8px; }
+  .filtri-grid::-webkit-scrollbar-thumb { background: var(--line); border-radius: 100px; }
+  .filtri-grid::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* --- Badges / status --- */
+.badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.badge--green { background: var(--green-tint); color: var(--green); }
+.badge--yellow { background: #fff3d6; color: #8c6c00; }
+.badge--red    { background: #ffe4e0; color: #b8351b; }
+.badge--gray   { background: var(--line); color: var(--muted); }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot--new { background: var(--green-bright); }
+.dot--in_progress { background: var(--warn); }
+.dot--closed { background: var(--muted); }
+.dot--spam { background: var(--danger); }
+
+/* --- Form grid --- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+
+/* MapPicker (Sedi) — Leaflet pin picker */
+.map-picker { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: #f1f1f1; }
+.map-picker .leaflet-container { width: 100%; height: 100%; font-family: var(--font); }
+
+/* --- Login page --- */
+.login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+.login__card { background: white; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 36px; width: 100%; max-width: 400px; box-shadow: 0 10px 40px rgba(0,0,0,.04); }
+.login__brand { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--green); }
+.login__sub { color: var(--muted); margin: 4px 0 24px; font-size: 14px; }
+
+/* --- Misc --- */
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+.row { display: flex; gap: 12px; align-items: center; }
+.notice { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 12px; }
+.notice--info { background: var(--green-tint); color: var(--green); }
+.notice--err  { background: #ffeaea; color: #a00; }
+.notice--warn { background: #fff3d6; color: #8c6c00; }
+
+.image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.image-thumb { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+.image-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-thumb__remove { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; background: rgba(0,0,0,.55); color: white; border: 0; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
+.image-thumb__main { position: absolute; bottom: 6px; left: 6px; }
+.dropzone { border: 2px dashed var(--line); border-radius: var(--radius-md); padding: 28px; text-align: center; color: var(--muted); cursor: pointer; }
+.dropzone--hover { background: var(--green-tint); border-color: var(--green); color: var(--green); }
+
+/* i18n global language bar (Layout LangBar; shown only with 2+ locales) */
+.langbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 16px; }
+.langbar__label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.langbar__tabs { display: inline-flex; gap: 4px; }
+.langbar__tab { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; color: inherit; }
+.langbar__tab:hover { border-color: var(--green); }
+.langbar__tab.active { background: var(--green); border-color: var(--green); color: #fff; }
+.langbar__code { font-size: 11px; opacity: .8; }
+.langbar__src { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.langbar__hint { font-size: 12px; color: var(--muted); }
+
+/* --- linklike: azioni di riga rese come <button> ma con l'aspetto di un link.
+   Sostituisce gli <a onClick> non focusabili (audit finding A2) mantenendo il look. */
+button.linklike {
+  display: inline; background: transparent; border: 0; padding: 0; margin: 0;
+  font: inherit; font-weight: 600; color: var(--green); cursor: pointer;
+  border-radius: 2px;
+}
+button.linklike:hover { background: transparent; text-decoration: underline; }
+button.linklike:active { transform: none; }
+button.linklike.danger { color: var(--danger); background: transparent; border: 0; }
+
+/* --- Toast app-wide (finding U2) --- */
+.toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: min(92vw, 380px); }
+.toast {
+  background: var(--ink); color: #fff; padding: 10px 14px; border-radius: var(--radius-sm);
+  font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.18); cursor: pointer;
+  border-left: 4px solid var(--muted);
+}
+.toast--success { border-left-color: var(--green-bright); }
+.toast--error { border-left-color: var(--danger); }
+.toast--info { border-left-color: var(--muted); }
+
+/* --- Responsive (finding U3): sotto i 900px la sidebar fissa 240px mangiava il
+   contenuto. Stack verticale full-width, nav scrollabile, footer non absolute. */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .sidebar__nav { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 8px 12px; }
+  .sidebar__section, .sidebar__sublabel { width: 100%; padding: 8px 12px 2px; }
+  .sidebar__sep { display: none; }
+  .sidebar__link { border-left: 0; border-radius: var(--radius-sm); padding: 8px 12px; }
+  .sidebar__link.active { border-left: 0; }
+  .sidebar__footer { position: static; right: auto; padding: 8px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .main { padding: 20px 16px; }
+  .page-head { flex-direction: column; align-items: stretch; }
+}

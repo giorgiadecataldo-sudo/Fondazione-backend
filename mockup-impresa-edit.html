@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modifica servizio impresa · Fondazione OSF Admin (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #094a25; }
+    button.ghost { background: transparent; }
+    input[type=text], input[type=number], input[type=email], select, textarea {
+      font-family: var(--font); font-size: 14px; width: 100%;
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 8px 10px; background: white; color: var(--ink);
+    }
+    textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+    small.helper { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; display: block; margin-top: 4px; }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .breadcrumbs a:hover { color: var(--green); }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; }
+    .card h2 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+    .card h2 .h2-sub { font-family: var(--font); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+    .form-grid .col-2 { grid-column: span 2; }
+    @media (max-width: 800px) { .form-grid { grid-template-columns: 1fr; } .form-grid .col-2 { grid-column: span 1; } }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .muted { color: var(--muted); }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .badge--green { background: var(--green-tint); color: var(--green); }
+    .badge--blue { background: #dbeafe; color: #1e40af; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-tint); color: var(--green);
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+    }
+    .pill--locked { background: var(--surface); color: var(--muted); }
+    .pill--locked::before { content: "🔒"; }
+    .pill--blue { background: #dbeafe; color: #1e40af; }
+
+    .image-slot { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+    .image-slot__thumb { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface); display: block; flex-shrink: 0; }
+    .image-slot__meta { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
+    .image-slot__meta b { color: var(--ink); display: block; word-break: break-all; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface); color: var(--ink);
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line);
+    }
+    .chip:hover { border-color: var(--green); }
+    .chip.active { background: var(--green); color: white; border-color: var(--green); }
+
+    .editor-mock { border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; }
+    .editor-mock__toolbar { display: flex; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--line-soft); background: var(--bg); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+    .editor-mock__btn { font-size: 13px; padding: 4px 8px; border-radius: 4px; background: transparent; border: 0; color: var(--ink); }
+    .editor-mock__btn:hover { background: var(--surface); }
+    .editor-mock__body { padding: 12px; font-size: 14px; line-height: 1.5; min-height: 100px; }
+
+    .pf-tag {
+      display: inline-block;
+      background: var(--surface); color: var(--muted);
+      padding: 1px 6px; border-radius: 3px;
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      font-size: 11px; margin-left: 6px;
+    }
+
+    .person-card {
+      display: flex; gap: 12px; align-items: center;
+      padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white;
+    }
+    .person-card__avatar {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--green); flex-shrink: 0;
+    }
+    .person-card__body { flex: 1; font-size: 13px; }
+    .person-card__body b { display: block; color: var(--ink); }
+
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — form <b>Modifica servizio impresa</b>. Schema diverso da un corso: campi <b>settore destinatari</b>,
+  <b>dimensione azienda</b>, <b>fondo interprofessionale</b>, <b>finanziamento</b>, <b>referente</b>.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi · Persone</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <div class="sidebar__section">Servizi · Aziende</div>
+      <a class="sidebar__link active" href="mockup-imprese.html">🏭 Imprese</a>
+      <hr class="sidebar__sep" />
+      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="#">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <div class="breadcrumbs">
+      <a href="mockup-imprese.html">🏭 Imprese</a>
+      <span> · </span>
+      <span>Modifica servizio</span>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h1>Formazione finanziata Fondimpresa · Industria 4.0</h1>
+        <p class="sub">
+          <span class="pill pill--locked">Entità: Servizio impresa</span>
+          <span class="pill pill--blue" style="margin-left: 8px;">📘 Fondimpresa</span>
+          <span class="muted" style="margin-left: 8px;">· URL pubblico: /imprese/fondimpresa-industria-40/</span>
+        </p>
+      </div>
+      <div class="row">
+        <a href="https://fondazioneosf.it/imprese/fondimpresa-industria-40/" target="_blank" rel="noopener">↗ Vedi sul sito</a>
+        <button class="ghost">Annulla</button>
+        <button class="primary">Salva modifiche</button>
+      </div>
+    </div>
+
+    <!-- ============== 1. ANAGRAFICA ============== -->
+    <div class="card">
+      <h2>Anagrafica</h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Titolo del servizio *</label>
+          <input type="text" value="Formazione finanziata Fondimpresa · Industria 4.0" />
+          <small class="helper"><span class="pf-tag">data-pf-prose="title"</span></small>
+        </div>
+        <div>
+          <label>Slug URL *</label>
+          <input type="text" value="fondimpresa-industria-40" />
+          <small class="helper">URL pubblico: /imprese/{c.slug}/</small>
+        </div>
+        <div>
+          <label>Codice interno</label>
+          <input type="text" value="FI-IND40" />
+        </div>
+        <div>
+          <label>Tipologia servizio *</label>
+          <select>
+            <option>Corso a catalogo</option>
+            <option selected>Corso su misura</option>
+            <option>Apprendistato di II livello</option>
+            <option>Tirocinio formativo</option>
+            <option>Consulenza occupazionale</option>
+          </select>
+        </div>
+        <div>
+          <label>Stato</label>
+          <select>
+            <option>Bozza</option>
+            <option>Programmato</option>
+            <option selected>Pubblicato</option>
+          </select>
+        </div>
+        <div class="col-2 row" style="gap: 24px;">
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            Visibile sul sito (published)
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            In evidenza nella pagina indice imprese
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 2. DESTINATARI ============== -->
+    <div class="card">
+      <h2>Destinatari <span class="h2-sub">Filtri specifici per servizi alle aziende · NON esistono nei corsi-persone</span></h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Settori di destinazione *</label>
+          <div class="chip-group">
+            <span class="chip active">Metalmeccanico</span>
+            <span class="chip">Alimentare</span>
+            <span class="chip">Servizi / terziario</span>
+            <span class="chip">Edilizia</span>
+            <span class="chip">Sanità / socio-sanitario</span>
+            <span class="chip">Commercio</span>
+            <span class="chip active">Manifatturiero (altro)</span>
+            <span class="chip">+ Aggiungi settore</span>
+          </div>
+          <small class="helper">Multi-selezione. Mostrato sul sito come <span class="pf-tag">data-pf-list="sectors"</span>. Tassonomia condivisa: gestione in 🏷️ Aree tematiche.</small>
+        </div>
+        <div>
+          <label>Dimensione azienda *</label>
+          <div class="chip-group">
+            <span class="chip">Micro (1-9)</span>
+            <span class="chip active">Piccola (10-49)</span>
+            <span class="chip active">Media (50-249)</span>
+            <span class="chip">Grande (250+)</span>
+          </div>
+          <small class="helper">Multi-selezione. Filtra il servizio nelle ricerche aziendali sul sito.</small>
+        </div>
+        <div>
+          <label>N° minimo partecipanti</label>
+          <input type="number" value="8" />
+          <small class="helper">Soglia per attivare l'erogazione del corso (vincolo finanziamento).</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 3. FINANZIAMENTO ============== -->
+    <div class="card">
+      <h2>Finanziamento <span class="h2-sub">Fondo interprofessionale e modalità copertura costi</span></h2>
+      <div class="form-grid">
+        <div>
+          <label>Fondo interprofessionale</label>
+          <select>
+            <option>Nessuno (a pagamento)</option>
+            <option selected>Fondimpresa</option>
+            <option>Fondoprofessioni</option>
+            <option>For.te.</option>
+            <option>Fondartigianato</option>
+            <option>Fondirigenti</option>
+            <option>Altro fondo (specifica)</option>
+          </select>
+          <small class="helper">Il fondo a cui l'azienda è iscritta determina la copertura. Mostrato come badge nella scheda pubblica.</small>
+        </div>
+        <div>
+          <label>Tipologia finanziamento *</label>
+          <select>
+            <option selected>100% finanziato (azienda 0€)</option>
+            <option>Co-finanziato (azienda paga parte)</option>
+            <option>Voucher regionale</option>
+            <option>A pagamento</option>
+            <option>A preventivo (consulenze)</option>
+          </select>
+        </div>
+        <div>
+          <label>Quota azienda (€ a partecipante)</label>
+          <input type="number" value="0" />
+          <small class="helper">0 se è 100% finanziato; valore se co-finanziato.</small>
+        </div>
+        <div>
+          <label>Riferimento bando / avviso</label>
+          <input type="text" value="Avviso 1/2026 Fondimpresa · Conto Formazione" />
+          <small class="helper">Estratto del bando da mostrare in dettaglio pagina.</small>
+        </div>
+        <div class="col-2">
+          <label>Scadenza adesione</label>
+          <input type="text" value="31/12/2026" placeholder="DD/MM/AAAA" />
+          <small class="helper">Mostrato come countdown nella scheda pubblica se entro 90 giorni.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 4. INTRODUZIONE / DESCRIZIONE ============== -->
+    <div class="card">
+      <h2>Descrizione del servizio</h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Immagine hero</label>
+          <div class="image-slot">
+            <div class="image-slot__thumb" style="background: linear-gradient(135deg, #1e40af, #1e3a8a);"></div>
+            <div class="image-slot__meta">
+              <b>fondimpresa-industria-40-hero.jpg</b>
+              <span>2400 × 1350 · 410 KB</span>
+            </div>
+            <button>Cambia da Media</button>
+            <button class="ghost">Rimuovi</button>
+          </div>
+          <small class="helper"><span class="pf-tag">data-pf-img-src="hero_image"</span></small>
+        </div>
+        <div class="col-2">
+          <label>Sommario *</label>
+          <textarea rows="3">Percorso di formazione completamente finanziato per aziende metalmeccaniche del Friuli Venezia Giulia che vogliono aggiornare il personale sulle tecnologie 4.0 (IoT industriale, manutenzione predittiva, robotica collaborativa). Voucher Fondimpresa, valido su Conto Formazione aziendale.</textarea>
+          <small class="helper">Lead della pagina, mostrato nella card di indice. <span class="pf-tag">data-pf-prose="summary"</span></small>
+        </div>
+        <div class="col-2">
+          <label>Descrizione estesa</label>
+          <div class="editor-mock">
+            <div class="editor-mock__toolbar">
+              <button class="editor-mock__btn"><b>B</b></button>
+              <button class="editor-mock__btn"><i>I</i></button>
+              <button class="editor-mock__btn">• Lista</button>
+              <button class="editor-mock__btn">🔗 Link</button>
+            </div>
+            <div class="editor-mock__body">
+              <p style="margin: 0 0 10px;">Il percorso è strutturato in 4 moduli (120 ore totali) che coprono progressivamente le competenze richieste dall'Industria 4.0:</p>
+              <ul style="margin: 0; padding-left: 20px;">
+                <li>Modulo 1 — Fondamenti IoT e sensoristica industriale (32 ore)</li>
+                <li>Modulo 2 — Manutenzione predittiva e analisi dati di produzione (32 ore)</li>
+                <li>Modulo 3 — Robotica collaborativa e cobot (28 ore)</li>
+                <li>Modulo 4 — Casi studio aziendali e project work (28 ore)</li>
+              </ul>
+            </div>
+          </div>
+          <small class="helper"><span class="pf-tag">data-pf-prose="long_description"</span></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 5. EROGAZIONE ============== -->
+    <div class="card">
+      <h2>Erogazione</h2>
+      <div class="form-grid">
+        <div>
+          <label>Durata totale</label>
+          <input type="text" value="120 ore" />
+        </div>
+        <div>
+          <label>Modalità *</label>
+          <select>
+            <option>In aula (Fondazione OSF)</option>
+            <option selected>In azienda (on-site)</option>
+            <option>Online (FAD sincrona)</option>
+            <option>Misto (aula + online)</option>
+            <option>Affiancamento (1-1)</option>
+          </select>
+        </div>
+        <div>
+          <label>Sede di erogazione</label>
+          <input type="text" value="Presso la sede del cliente · Provincia di Pordenone" />
+        </div>
+        <div>
+          <label>Lingue</label>
+          <input type="text" value="Italiano, Inglese (su richiesta)" />
+        </div>
+        <div class="col-2">
+          <label>Certificazione finale</label>
+          <input type="text" value="Attestato di partecipazione Fondazione OSF + certificato riconoscimento crediti formativi (CFP)." />
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 6. REFERENTE ============== -->
+    <div class="card">
+      <h2>Referente per l'azienda <span class="h2-sub">Mostrato nel CTA "Richiedi info" della scheda pubblica</span></h2>
+      <div class="person-card" style="margin-bottom: 12px;">
+        <div class="person-card__avatar">MR</div>
+        <div class="person-card__body">
+          <b>Maria Rossi</b>
+          <span>Responsabile Servizi alle imprese · maria.rossi@fondazioneosf.it · +39 0434 123456</span>
+        </div>
+        <button>Cambia referente</button>
+      </div>
+      <small class="helper">Lista referenti gestita in ⚙️ Impostazioni → Sedi e persone. Selezione obbligatoria per pubblicare il servizio.</small>
+    </div>
+
+    <!-- ============== 7. CTA / FORM ============== -->
+    <div class="card">
+      <h2>Form di contatto</h2>
+      <div class="form-grid">
+        <div>
+          <label>Slot form di contatto</label>
+          <select>
+            <option selected>Richiesta info impresa (default)</option>
+            <option>Richiesta preventivo</option>
+            <option>Adesione bando</option>
+          </select>
+          <small class="helper">I form e i destinatari email si gestiscono in 📝 Form di contatto.</small>
+        </div>
+        <div>
+          <label>Etichetta bottone CTA</label>
+          <input type="text" value="Richiedi informazioni per la mia azienda" />
+        </div>
+        <div class="col-2">
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            Richiedi <b>Partita IVA</b> dell'azienda nel form (validazione formato)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 8. SEO ============== -->
+    <div class="card">
+      <h2>SEO (avanzato) <span class="h2-sub">Override opzionali</span></h2>
+      <div class="form-grid">
+        <div>
+          <label>Meta title</label>
+          <input type="text" value="Formazione finanziata Fondimpresa · Industria 4.0 — Fondazione OSF" />
+        </div>
+        <div>
+          <label>Meta description</label>
+          <input type="text" value="Corso 120h sull'Industria 4.0 (IoT, manutenzione predittiva, robotica collaborativa) per aziende metalmeccaniche. 100% finanziato via Fondimpresa." />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="ghost">Annulla</button>
+      <button class="primary">Salva modifiche</button>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

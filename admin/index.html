@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- SPA deep-link base fix (template 1.5.2; backfilled on this site in
+         security/hardening-1.15.0 — was missing → GAP-1 white-screen). Resolves
+         Vite's relative ./assets/ URLs at ANY route depth, for staging
+         (/<slug>/admin/...) OR production (/admin/...), with the SAME built dist
+         (zero-rebuild cutover preserved). Without this, a hard-refresh of a deep
+         admin route (e.g. /<slug>/admin/pages/azienda) resolves ./assets against
+         the wrong directory → 404 → nginx serves index.html as text/html →
+         "Failed to load module script" → blank admin. Must run before Vite's
+         injected asset tags. -->
+    <script>(function(){var p=location.pathname,i=p.indexOf("/admin/");document.write('<base href="'+(i>=0?p.slice(0,i+7):"/")+'">');})();</script>
+    <title>Agri Ravagnolo · Admin</title>
+    <!-- Favicon inline (SVG data-URI): evita il 404 su /favicon.ico senza spedire un asset. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6332'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

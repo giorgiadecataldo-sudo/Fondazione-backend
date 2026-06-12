@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modifica corso · Fondazione OSF Admin (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #094a25; }
+    button.ghost { background: transparent; }
+    input[type=text], input[type=number], select, textarea {
+      font-family: var(--font); font-size: 14px; width: 100%;
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 8px 10px; background: white; color: var(--ink);
+    }
+    textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+    small.helper { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; display: block; margin-top: 4px; }
+
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+
+    .main { padding: 28px 36px; min-width: 0; }
+    .breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .breadcrumbs a:hover { color: var(--green); }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; }
+    .card h2 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+    .card h2 .h2-sub { font-family: var(--font); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid .col-2 { grid-column: span 2; }
+    @media (max-width: 800px) { .form-grid { grid-template-columns: 1fr; } .form-grid .col-2 { grid-column: span 1; } }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-tint); color: var(--green);
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+    }
+    .pill--locked { background: var(--surface); color: var(--muted); }
+    .pill--locked::before { content: "🔒"; }
+
+    .image-slot { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+    .image-slot__thumb { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface); display: block; flex-shrink: 0; }
+    .image-slot__meta { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
+    .image-slot__meta b { color: var(--ink); display: block; word-break: break-all; }
+
+    .qual-list { display: flex; flex-direction: column; gap: 8px; }
+    .qual-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; align-items: center; }
+    .qual-row__handle { color: var(--muted); cursor: grab; padding: 0 4px; }
+
+    .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
+    @media (max-width: 800px) { .specs-grid { grid-template-columns: 1fr; } }
+    .spec-row { display: flex; flex-direction: column; gap: 4px; }
+    .spec-row__ico { font-size: 18px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-row { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; background: white; }
+    .faq-row summary { font-weight: 600; cursor: pointer; padding: 4px 0; outline: none; }
+    .faq-row[open] summary { margin-bottom: 8px; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .badge--green { background: var(--green-tint); color: var(--green); }
+    .muted { color: var(--muted); }
+    .row { display: flex; gap: 12px; align-items: center; }
+
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+    /* Toolbar minimal editor "WYSIWYG" mock */
+    .editor-mock {
+      border: 1px solid var(--line); border-radius: var(--radius-sm); background: white;
+    }
+    .editor-mock__toolbar {
+      display: flex; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--line-soft); background: var(--bg);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    .editor-mock__btn { font-size: 13px; padding: 4px 8px; border-radius: 4px; background: transparent; border: 0; color: var(--ink); }
+    .editor-mock__btn:hover { background: var(--surface); }
+    .editor-mock__body { padding: 12px; font-size: 14px; line-height: 1.5; min-height: 100px; }
+
+    .pf-tag {
+      display: inline-block;
+      background: var(--surface); color: var(--muted);
+      padding: 1px 6px; border-radius: 3px;
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      font-size: 11px; margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica del form <b>Modifica corso</b> — i campi mostrati riproducono il corso Panettiere del sito Fondazione OSF.
+  Ogni etichetta <code>data-pf-…</code> indica il consumer DOM nel frontend HTML di Nico.
+</div>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi · Persone</div>
+      <a class="sidebar__link active" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <div class="sidebar__section">Servizi · Aziende</div>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Imprese</a>
+      <hr class="sidebar__sep" />
+      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="#">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <div class="breadcrumbs">
+      <a href="mockup.html">🎓 Scuola professionale</a>
+      <span> · </span>
+      <span>Modifica corso</span>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h1>Panettiere, Pasticcere, Gelatiere</h1>
+        <p class="sub">
+          <span class="pill pill--locked">Macro: Scuola professionale</span>
+          <span class="muted" style="margin-left: 8px;">· URL pubblico: /scuola-professionale/alimentare/panettiere-pasticcere-gelatiere/</span>
+        </p>
+      </div>
+      <div class="row">
+        <a href="https://fondazioneosf.it/scuola-professionale/panettiere-pasticcere-gelatiere/" target="_blank" rel="noopener">↗ Vedi sul sito</a>
+        <button class="ghost">Annulla</button>
+        <button class="primary">Salva modifiche</button>
+      </div>
+    </div>
+
+    <!-- ============== 1. ANAGRAFICA ============== -->
+    <div class="card">
+      <h2>Anagrafica <span class="h2-sub">Campi indicizzati per URL, SEO, ricerca admin</span></h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Titolo del corso *</label>
+          <input type="text" value="Panettiere, Pasticcere, Gelatiere" />
+          <small class="helper">Mostrato come H1 in cima alla pagina corso. <span class="pf-tag">data-pf-prose="title"</span></small>
+        </div>
+        <div>
+          <label>Slug URL *</label>
+          <input type="text" value="panettiere-pasticcere-gelatiere" />
+          <small class="helper">Solo minuscole e trattini. Cambiando lo slug cambia l'URL pubblico.</small>
+        </div>
+        <div>
+          <label>Codice corso</label>
+          <input type="text" value="PPG01" />
+          <small class="helper">Codice interno (es. per registrazione regionale). Opzionale ma raccomandato.</small>
+        </div>
+        <div>
+          <label>Area tematica *</label>
+          <select>
+            <option>— scegli l'area —</option>
+            <option selected>Alimentare</option>
+            <option>Meccanica</option>
+            <option>Comunicazione</option>
+            <option>Automotive</option>
+          </select>
+          <small class="helper">Solo aree dentro Scuola professionale.</small>
+        </div>
+        <div>
+          <label>Stato</label>
+          <select>
+            <option>Bozza</option>
+            <option>Programmato</option>
+            <option selected>Pubblicato</option>
+          </select>
+        </div>
+        <div class="col-2 row" style="gap: 24px;">
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            Visibile sul sito (published)
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            In evidenza nella pagina indice
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 2. INTRODUZIONE ============== -->
+    <div class="card">
+      <h2>Introduzione <span class="h2-sub">Hero + paragrafo iniziale della pagina corso</span></h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Immagine hero del corso *</label>
+          <div class="image-slot">
+            <div class="image-slot__thumb" style="background: linear-gradient(135deg, #d4a574, #8b5a2b);"></div>
+            <div class="image-slot__meta">
+              <b>panettiere-pasticcere-gelatiere-hero.jpg</b>
+              <span>2400 × 1350 · 420 KB · caricata il 10/06/2026</span>
+            </div>
+            <button>Cambia da Media</button>
+            <button class="ghost">Rimuovi</button>
+          </div>
+          <small class="helper">Mostrata come sfondo della fascia "course-top". <span class="pf-tag">data-pf-img-src="hero_image"</span></small>
+        </div>
+        <div class="col-2">
+          <label>Paragrafo introduttivo *</label>
+          <textarea rows="4">Il panettiere, pasticcere e gelatiere è un professionista che unisce creatività e competenze tecniche per la realizzazione di prodotti da forno, dolci e gelati artigianali. Opera con metodi tradizionali e attrezzature professionali moderne per garantire freschezza, qualità e sicurezza dei prodotti.</textarea>
+          <small class="helper">Lead della pagina, sotto il titolo. <span class="pf-tag">data-pf-prose="intro_text"</span></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 3. QUALIFICHE ============== -->
+    <div class="card">
+      <h2>Qualifiche rilasciate <span class="h2-sub">Lista ripetibile · livelli EQF</span></h2>
+      <div class="qual-list">
+        <div class="qual-row">
+          <input type="text" value="Qualifica professionale EQF3" />
+          <input type="text" value="Addetto alle Lavorazioni di Panetteria, Pasticceria e Gelateria (triennale)" />
+          <button class="ghost" title="Rimuovi">🗑</button>
+        </div>
+        <div class="qual-row">
+          <input type="text" value="Diploma professionale EQF4" />
+          <input type="text" value="Tecnico della Panificazione (quarto anno)" />
+          <button class="ghost" title="Rimuovi">🗑</button>
+        </div>
+      </div>
+      <button style="margin-top: 12px;">+ Aggiungi qualifica</button>
+      <small class="helper" style="margin-top: 12px;">Reso come griglia di card. <span class="pf-tag">data-pf-list="qualifications" + data-pf-item-prose="title/description"</span></small>
+    </div>
+
+    <!-- ============== 4. COSA IMPARERAI / OPPORTUNITÀ ============== -->
+    <div class="card">
+      <h2>Cosa imparerai · Opportunità lavorative</h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Cosa imparerai *</label>
+          <div class="editor-mock">
+            <div class="editor-mock__toolbar">
+              <button class="editor-mock__btn"><b>B</b></button>
+              <button class="editor-mock__btn"><i>I</i></button>
+              <button class="editor-mock__btn">• Lista</button>
+              <button class="editor-mock__btn">🔗 Link</button>
+            </div>
+            <div class="editor-mock__body">
+              <p style="margin: 0;">A realizzare pane e pizze (tonda classica, in teglia, in pala), focacce, ciabatte farcite, grissini e crackers; a lavorare impasti speciali (poolish, soia, kamut e lievito madre); a realizzare creme, decorazioni, paste fresche, dolci, pasticceria secca, gelati, sorbetti e semifreddi. Imparerai inoltre a preparare panini, toast e tramezzini, occupandoti anche del confezionamento e dell'etichettatura.</p>
+            </div>
+          </div>
+          <small class="helper">Editor WYSIWYG sanitizzato (TipTap). <span class="pf-tag">data-pf-prose="learn_text"</span></small>
+        </div>
+        <div class="col-2">
+          <label>Opportunità lavorative *</label>
+          <div class="editor-mock">
+            <div class="editor-mock__toolbar">
+              <button class="editor-mock__btn"><b>B</b></button>
+              <button class="editor-mock__btn"><i>I</i></button>
+              <button class="editor-mock__btn">• Lista</button>
+              <button class="editor-mock__btn">🔗 Link</button>
+            </div>
+            <div class="editor-mock__body">
+              <p style="margin: 0;">La figura trova impiego nel settore alimentare, sia artigianale sia industriale: forni e panetterie, pasticcerie e gelaterie, bar e caffetterie, laboratori di produzione dolciaria e da forno, pizzerie, catering, ristorazione, supermercati e strutture ricettive. Ulteriori opportunità arrivano dalle industrie alimentari e, per chi lo desidera, dall'avvio di un'attività in proprio.</p>
+            </div>
+          </div>
+          <small class="helper"><span class="pf-tag">data-pf-prose="opportunities_text"</span></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 5. PIANO DI STUDI ============== -->
+    <div class="card">
+      <h2>Piano di studi</h2>
+      <div class="form-grid">
+        <div class="col-2">
+          <label>Immagine fascia "Piano di studi"</label>
+          <div class="image-slot">
+            <div class="image-slot__thumb" style="background: linear-gradient(135deg, #facc15, #ca8a04);"></div>
+            <div class="image-slot__meta">
+              <b>panettiere-pasticcere-gelatiere-piano.jpg</b>
+              <span>2400 × 1350 · 380 KB</span>
+            </div>
+            <button>Cambia da Media</button>
+            <button class="ghost">Rimuovi</button>
+          </div>
+          <small class="helper"><span class="pf-tag">data-pf-img-src="piano_image"</span></small>
+        </div>
+        <div class="col-2">
+          <label>Introduzione al piano di studi *</label>
+          <textarea rows="4">Il percorso prevede l'acquisizione di competenze culturali di base (italiano, inglese, matematica, ecc.) e tecnico-professionali specifiche: igiene e sicurezza alimentare, basi per la pasticceria, pasticceria fresca e secca artigianale, cioccolateria artigianale, gelato artigianale, produzione artigianale di pane, grissini, crackers e pizze. Con il quarto anno l'allievo si specializza nel settore della panificazione e dei prodotti da forno.</textarea>
+          <small class="helper"><span class="pf-tag">data-pf-prose="piano_intro"</span></small>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: 15px; margin: 24px 0 12px;">Caratteristiche del percorso (5 specs)</h3>
+      <div class="specs-grid">
+        <div class="spec-row">
+          <label><span class="spec-row__ico">🕐</span> Durata</label>
+          <input type="text" value="3 anni (Qualifica) + 1 anno (Diploma)" />
+          <small class="helper"><span class="pf-tag">data-pf-prose="spec_durata"</span></small>
+        </div>
+        <div class="spec-row">
+          <label><span class="spec-row__ico">👥</span> Riservato a</label>
+          <input type="text" value="Ragazzi/e 14–18 anni" />
+          <small class="helper"><span class="pf-tag">data-pf-prose="spec_target"</span></small>
+        </div>
+        <div class="spec-row">
+          <label><span class="spec-row__ico">📅</span> Frequenza</label>
+          <input type="text" value="Da settembre a giugno, dal lunedì al venerdì" />
+          <small class="helper"><span class="pf-tag">data-pf-prose="spec_frequenza"</span></small>
+        </div>
+        <div class="spec-row">
+          <label><span class="spec-row__ico">🏭</span> Stage</label>
+          <textarea rows="2">L'attività formativa si svolge in alternanza scuola-lavoro, con periodi di stage progressivi: 120 ore (II anno), 420 ore (III anno) e 420 ore (IV anno).</textarea>
+          <small class="helper"><span class="pf-tag">data-pf-prose="spec_stage"</span></small>
+        </div>
+        <div class="spec-row" style="grid-column: span 2;">
+          <label><span class="spec-row__ico">🎖</span> Certificazione</label>
+          <textarea rows="2">Qualifica professionale di livello EQF3 (dopo 3 anni) e il Diploma professionale di livello EQF4 (al termine del quarto anno) riconosciuti in tutti i Paesi UE.</textarea>
+          <small class="helper"><span class="pf-tag">data-pf-prose="spec_certificazione"</span></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 6. BROCHURE ============== -->
+    <div class="card">
+      <h2>Brochure PDF scaricabile</h2>
+      <div class="form-grid">
+        <div>
+          <label>File brochure</label>
+          <div class="image-slot">
+            <div class="image-slot__thumb" style="background: #c0392b; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700;">PDF</div>
+            <div class="image-slot__meta">
+              <b>panettiere-pasticcere-gelatiere-brochure-2026.pdf</b>
+              <span>1.4 MB · caricato il 10/06/2026</span>
+            </div>
+            <button>Cambia da Media</button>
+            <button class="ghost">Rimuovi</button>
+          </div>
+          <small class="helper">Caricato nel bucket <code>media</code> · <span class="pf-tag">data-pf-href="brochure_pdf"</span></small>
+        </div>
+        <div>
+          <label>Etichetta bottone</label>
+          <input type="text" value="Scarica la brochure" />
+          <small class="helper"><span class="pf-tag">data-pf-page="brochure_label"</span></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== 7. FAQ ============== -->
+    <div class="card">
+      <h2>Domande frequenti <span class="h2-sub">6 FAQ specifiche di questo corso · ordinate per posizione</span></h2>
+      <div class="faq-list">
+        <details class="faq-row" open>
+          <summary>A chi è consigliato il percorso di panettiere, pasticcere, gelatiere?</summary>
+          <textarea rows="3">Per chi ha passione per il mondo del gusto e della produzione artigianale, unita a creatività, manualità, curiosità e voglia di sperimentare. È particolarmente indicato per chi desidera sviluppare idee innovative nei settori della panificazione, della pasticceria e della gelateria.</textarea>
+        </details>
+        <details class="faq-row">
+          <summary>Chi sono gli insegnanti del corso?</summary>
+        </details>
+        <details class="faq-row">
+          <summary>Conseguito il diploma professionale si può proseguire gli studi?</summary>
+        </details>
+        <details class="faq-row">
+          <summary>Quali attrezzature e laboratori sono a disposizione degli studenti?</summary>
+        </details>
+        <details class="faq-row">
+          <summary>Come funziona lo stage?</summary>
+        </details>
+        <details class="faq-row">
+          <summary>Sono previste altre attività?</summary>
+        </details>
+      </div>
+      <div class="row" style="margin-top: 12px; gap: 8px;">
+        <button>+ Aggiungi FAQ</button>
+        <small class="helper" style="margin: 0;">Render sulla pagina via <span class="pf-tag">data-faqs="panettiere-pasticcere-gelatiere"</span></small>
+      </div>
+    </div>
+
+    <!-- ============== 8. SEO override ============== -->
+    <div class="card">
+      <h2>SEO (avanzato) <span class="h2-sub">Override opzionali · i default vengono da titolo/intro</span></h2>
+      <div class="form-grid">
+        <div>
+          <label>Meta title</label>
+          <input type="text" value="Panettiere, Pasticcere, Gelatiere — Scuola professionale Fondazione OSF" />
+        </div>
+        <div>
+          <label>Meta description</label>
+          <input type="text" value="Corso di Panettiere, Pasticcere e Gelatiere della Fondazione OSF: Qualifica e Diploma professionale per la realizzazione artigianale di prodotti da forno, dolci e gelati." />
+        </div>
+        <div class="col-2">
+          <label>OG image (override)</label>
+          <small class="helper" style="margin-top: 0;">Vuoto = usa l'immagine hero. Cambia solo per condivisioni social specifiche.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="ghost">Annulla</button>
+      <button class="primary">Salva modifiche</button>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

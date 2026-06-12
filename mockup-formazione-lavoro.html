@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Formazione per il lavoro (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #094a25; }
+    input[type=text], select { font-family: var(--font); font-size: 14px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: white; color: var(--ink); }
+    input:focus, select:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .table tr:hover td { background: var(--bg); }
+    .table .actions { white-space: nowrap; text-align: right; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .badge--green { background: var(--green-tint); color: var(--green); }
+    .badge--yellow { background: #fff3d6; color: #8c6c00; }
+    .badge--gray { background: var(--line); color: var(--muted); }
+    .muted { color: var(--muted); }
+    .thumb { width: 50px; height: 50px; border-radius: 6px; object-fit: cover; background: var(--surface); display: block; }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>💼 Formazione per il lavoro</b>. Corsi brevi per persone in cerca di occupazione, riqualifica, sicurezza obbligatoria. Rivolto a <b>persone</b>.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi · Persone</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
+      <a class="sidebar__link active" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <div class="sidebar__section">Servizi · Aziende</div>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Imprese</a>
+      <hr class="sidebar__sep" />
+      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="#">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>Corsi · Formazione per il lavoro</h1>
+        <p class="sub">7 programmi reali della Fondazione OSF per occupazione, riqualifica, auto-imprenditorialità, inclusione sociale.</p>
+      </div>
+      <a href="mockup-piazza-gol-edit.html"><button class="primary">+ Nuovo programma</button></a>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="row" style="gap: 16px; flex-wrap: wrap;">
+        <div style="flex: 1 1 260px; min-width: 200px;">
+          <label>Cerca</label>
+          <input type="text" placeholder="Titolo, codice, programma…" />
+        </div>
+        <div>
+          <label>Tipologia programma</label>
+          <select>
+            <option>Tutte</option>
+            <option>Programma nazionale / regionale</option>
+            <option>Certificazione obbligatoria</option>
+            <option>Auto-imprenditorialità</option>
+            <option>Inclusione sociale</option>
+            <option>Mediazione culturale</option>
+            <option>Sociosanitario</option>
+            <option>Con assunzione</option>
+          </select>
+        </div>
+        <div>
+          <label>Destinatari</label>
+          <select>
+            <option>Tutti</option>
+            <option>Occupati</option>
+            <option>Disoccupati</option>
+            <option>NEET</option>
+            <option>Over 50</option>
+            <option>Persone fragili</option>
+            <option>Aspiranti imprenditori</option>
+          </select>
+        </div>
+        <div>
+          <label>Stato</label>
+          <select>
+            <option>Tutti</option>
+            <option>Bozza</option>
+            <option>Programmato</option>
+            <option>Pubblicato</option>
+          </select>
+        </div>
+        <div style="align-self: flex-end; padding-bottom: 4px;">
+          <label style="display: flex; align-items: center; gap: 6px; margin-bottom: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
+            <input type="checkbox" checked style="width: auto;" />
+            Mostra bozze
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="muted" style="margin: 0 0 12px; font-size: 13px;">7 programmi · sincronizzati con il sito</div>
+
+    <div class="card" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Programma</th>
+            <th>Slug</th>
+            <th>Tipologia</th>
+            <th>Destinatari</th>
+            <th>Stato</th>
+            <th>Pubblicato</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 1. PiAzZA-GOL -->
+          <tr>
+            <td style="width: 60px;"><div class="thumb" style="background: linear-gradient(135deg, #2563eb, #1e3a8a);"></div></td>
+            <td>
+              <b>PiAzZA-GOL · Formazione gratuita per il lavoro</b>
+              <span class="badge badge--green" style="margin-left: 8px;">EVIDENZA</span>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/piazza-gol</div>
+            </td>
+            <td>PGOL</td>
+            <td>Programma nazionale</td>
+            <td>Occupati + disoccupati</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 2. Certificazioni -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #f59e0b, #b45309);"></div></td>
+            <td>
+              <b>Certificazioni professionali</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/certificazioni-professionali</div>
+            </td>
+            <td>CERT</td>
+            <td>Certificazione obbligatoria</td>
+            <td>Professionisti</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 3. NuovaImpresa -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #10b981, #047857);"></div></td>
+            <td>
+              <b>NuovaImpresa · Formazione per l'imprenditorialità</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/nuovaimpresa</div>
+            </td>
+            <td>NIMP</td>
+            <td>Auto-imprenditorialità</td>
+            <td>Aspiranti imprenditori</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 4. Integra -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #ec4899, #9d174d);"></div></td>
+            <td>
+              <b>Integra · Formazione per l'inclusione sociale</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/integra</div>
+            </td>
+            <td>INTG</td>
+            <td>Inclusione sociale</td>
+            <td>Persone fragili</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 5. MediAzioni -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #a855f7, #6b21a8);"></div></td>
+            <td>
+              <b>MediAzioni · Formazione per mediatori culturali</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/mediazioni</div>
+            </td>
+            <td>MED</td>
+            <td>Mediazione culturale</td>
+            <td>Mediatori in attività</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 6. Assistenza sociosanitaria -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #14b8a6, #0f766e);"></div></td>
+            <td>
+              <b>Formazione per l'assistenza sociosanitaria</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/assistenza-sociosanitaria</div>
+            </td>
+            <td>OSS</td>
+            <td>Sociosanitario</td>
+            <td>Aspiranti OSS</td>
+            <td><span class="badge badge--yellow">Programmato</span></td>
+            <td><input type="checkbox" style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <!-- 7. Con assunzione -->
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #06b6d4, #155e75);"></div></td>
+            <td>
+              <b>Formazione con assunzione garantita</b>
+              <div class="muted" style="font-size: 12px;">/formazione-adulti/formazione-per-il-lavoro/formazione-con-assunzione</div>
+            </td>
+            <td>FCA</td>
+            <td>Con assunzione</td>
+            <td>Disoccupati + NEET</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td><input type="checkbox" checked style="width: auto;" /></td>
+            <td class="actions"><a href="mockup-piazza-gol-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-soft);">
+      <p class="muted" style="font-size: 13px;">
+        ✦ Le 7 righe corrispondono <b>1-a-1 alle card del sito reale</b>
+        (<code style="background: var(--surface); padding: 2px 6px; border-radius: 4px;">/formazione-adulti/formazione-per-il-lavoro/</code>).
+        Ogni "programma" è una pagina dedicata con dentro più edizioni/percorsi specifici
+        (es. PiAzZA-GOL include Riqualificazione P3, Aggiornamento P2, OSS GOL, soft-skills, tirocini).
+        I percorsi specifici di un programma si gestiscono <b>dentro la pagina del programma</b>
+        (sezione "Percorsi inclusi" del form), non come righe separate qui.
+        Per i servizi alle aziende (Fondimpresa/Fondoprofessioni/apprendistato) vai a
+        <a href="mockup-imprese.html"><b>🏭 Imprese</b></a>.
+      </p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

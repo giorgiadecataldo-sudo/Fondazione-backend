@@ -1,0 +1,11 @@
+# Build/install artifacts
+node_modules/
+dist/
+.env.local
+
+# Compiled JS siblings of the .ts/.tsx sources must NOT be tracked: confondono i
+# diff, raddoppiano i file e — con la risoluzione Vite ".js" prima di ".tsx" —
+# rischiano di servire codice compilato stantio dopo un rename/delete del .tsx
+# (audit finding W6). Le sorgenti sono SOLO .ts/.tsx; il bundle lo fa Vite.
+src/**/*.js
+tsconfig.tsbuildinfo

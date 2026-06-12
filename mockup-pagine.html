@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Pagine (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #094a25; }
+    button.ghost { background: transparent; }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .table tr:hover td { background: var(--bg); }
+    .table .actions { white-space: nowrap; text-align: right; }
+    .muted { color: var(--muted); }
+    .status-pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .status-pill--ok    { background: #e6f4ea; color: #1e7e34; }
+    .status-pill--warn  { background: #fff4e0; color: #a05a00; }
+    .status-pill--gray  { background: #eceef0; color: #5a6470; }
+    .h3-section { margin: 8px 0 8px; font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+    .h3-section.bumped { margin-top: 28px; }
+    code.slug { background: var(--surface); padding: 1px 6px; border-radius: 3px; font-size: 12px; }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .footnote { font-size: 13px; color: var(--muted); max-width: 760px; margin-top: 24px; line-height: 1.6; }
+    .footnote b { color: var(--ink); }
+    .footnote code { background: var(--surface); padding: 1px 6px; border-radius: 3px; font-size: 12px; color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>📄 Pagine</b>. Editor delle pagine <b>istituzionali</b> del sito (Home, Chi siamo,
+  indici delle macro, legale). Non gestisce i singoli corsi (Corsi · Persone) né i servizi impresa.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link active" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi · Persone</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <div class="sidebar__section">Servizi · Aziende</div>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Imprese</a>
+      <hr class="sidebar__sep" />
+      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="#">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>Pagine</h1>
+        <p class="sub">Modifica testi, hero e contenuti di ciascuna pagina del sito.</p>
+      </div>
+      <div><button class="primary">+ Nuova pagina</button></div>
+    </div>
+
+    <!-- ============ PAGINE DEL SITO (fisse, da pageSchemas) ============ -->
+    <h3 class="h3-section">Pagine del sito</h3>
+    <div class="card" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Pagina</th>
+            <th>Slug</th>
+            <th>Tipo</th>
+            <th>Stato</th>
+            <th>Aggiornata</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Home -->
+          <tr>
+            <td style="width: 40px; font-size: 22px;">🏠</td>
+            <td><b>Home</b><div class="muted" style="font-size: 12px;">Hero, mission, cards d'ingresso ai 4 percorsi</div></td>
+            <td class="muted"><code class="slug">/</code></td>
+            <td class="muted" style="font-size: 13px;">Istituzionale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">08/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Chi siamo -->
+          <tr>
+            <td style="font-size: 22px;">ℹ️</td>
+            <td><b>Chi siamo</b><div class="muted" style="font-size: 12px;">Storia, mission, valori, board</div></td>
+            <td class="muted"><code class="slug">/chi-siamo</code></td>
+            <td class="muted" style="font-size: 13px;">Istituzionale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">07/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Indici delle macro Corsi -->
+          <tr>
+            <td style="font-size: 22px;">🎓</td>
+            <td><b>Scuola professionale</b> <span class="muted" style="font-size: 12px; font-weight: 400;">— indice macro</span><div class="muted" style="font-size: 12px;">Hero macro · griglia aree tematiche · CTA iscrizione</div></td>
+            <td class="muted"><code class="slug">/scuola-professionale</code></td>
+            <td class="muted" style="font-size: 13px;">Indice macro</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">06/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">👤</td>
+            <td><b>Formazione adulti</b> <span class="muted" style="font-size: 12px; font-weight: 400;">— indice macro</span><div class="muted" style="font-size: 12px;">Hero macro · griglia aree · testo introduttivo</div></td>
+            <td class="muted"><code class="slug">/formazione-adulti</code></td>
+            <td class="muted" style="font-size: 13px;">Indice macro</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">06/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">💼</td>
+            <td><b>Formazione per il lavoro</b> <span class="muted" style="font-size: 12px; font-weight: 400;">— indice macro</span><div class="muted" style="font-size: 12px;">Hero · griglia corsi attivi · sezione "Voucher e finanziamenti"</div></td>
+            <td class="muted"><code class="slug">/formazione-per-il-lavoro</code></td>
+            <td class="muted" style="font-size: 13px;">Indice macro</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">05/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">🏭</td>
+            <td><b>Imprese</b> <span class="muted" style="font-size: 12px; font-weight: 400;">— indice macro</span><div class="muted" style="font-size: 12px;">Hero · servizi attivi · loghi clienti · fondi interprofessionali</div></td>
+            <td class="muted"><code class="slug">/imprese</code></td>
+            <td class="muted" style="font-size: 13px;">Indice macro</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">10/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Blog (gating: solo se enabled_features.blog) -->
+          <tr>
+            <td style="font-size: 22px;">📰</td>
+            <td><b>Blog</b> <span class="muted" style="font-size: 12px; font-weight: 400;">— indice articoli</span><div class="muted" style="font-size: 12px;">Lista articoli paginati · ricerca · filtro categoria</div></td>
+            <td class="muted"><code class="slug">/news</code></td>
+            <td class="muted" style="font-size: 13px;">Indice blog</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">09/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Contatti -->
+          <tr>
+            <td style="font-size: 22px;">📞</td>
+            <td><b>Contatti</b><div class="muted" style="font-size: 12px;">Sedi · form richiesta info · mappa Leaflet</div></td>
+            <td class="muted"><code class="slug">/contatti</code></td>
+            <td class="muted" style="font-size: 13px;">Istituzionale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">04/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Lavora con noi (recruitment) -->
+          <tr>
+            <td style="font-size: 22px;">🧑‍💼</td>
+            <td><b>Lavora con noi</b><div class="muted" style="font-size: 12px;">Posizioni aperte · form candidatura · CV su bucket privato</div></td>
+            <td class="muted"><code class="slug">/lavora-con-noi</code></td>
+            <td class="muted" style="font-size: 13px;">Recruitment</td>
+            <td><span class="status-pill status-pill--warn">Non pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">—</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- Legale -->
+          <tr>
+            <td style="font-size: 22px;">📜</td>
+            <td><b>Privacy policy</b><div class="muted" style="font-size: 12px;">Generata da brief privacy + DPO</div></td>
+            <td class="muted"><code class="slug">/privacy</code></td>
+            <td class="muted" style="font-size: 13px;">Legale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">01/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">🍪</td>
+            <td><b>Cookie policy</b></td>
+            <td class="muted"><code class="slug">/cookie</code></td>
+            <td class="muted" style="font-size: 13px;">Legale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">01/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">⚖️</td>
+            <td><b>Note legali</b><div class="muted" style="font-size: 12px;">Dati titolare · sede legale · P.IVA · disclaimer</div></td>
+            <td class="muted"><code class="slug">/note-legali</code></td>
+            <td class="muted" style="font-size: 13px;">Legale</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">01/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">🛡️</td>
+            <td><b>Accessibilità</b><div class="muted" style="font-size: 12px;">Dichiarazione AGID/WCAG · audit</div></td>
+            <td class="muted"><code class="slug">/accessibilita</code></td>
+            <td class="muted" style="font-size: 13px;">Legale</td>
+            <td><span class="status-pill status-pill--warn">Non pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">—</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+          <!-- 404 -->
+          <tr>
+            <td style="font-size: 22px;">🚫</td>
+            <td><b>Pagina non trovata (404)</b><div class="muted" style="font-size: 12px;">Testo del fallback per URL inesistenti</div></td>
+            <td class="muted"><code class="slug">/404</code></td>
+            <td class="muted" style="font-size: 13px;">Sistema</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">01/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ PAGINE CREATE DA TE (custom) ============ -->
+    <h3 class="h3-section bumped">Pagine create da te</h3>
+    <div class="card" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Pagina</th>
+            <th>Slug</th>
+            <th>Tipo</th>
+            <th>Stato</th>
+            <th>Aggiornata</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="width: 40px; font-size: 22px;">📄</td>
+            <td><b>Bandi attivi · iscrizioni 2026/2027</b><div class="muted" style="font-size: 12px;">Landing campagna iscrizioni</div></td>
+            <td class="muted"><code class="slug">/bandi-attivi-2026</code></td>
+            <td class="muted" style="font-size: 13px;">Libera</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">10/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a><span style="margin-left: 12px;"><a href="#" style="color: var(--danger);">Elimina</a></span></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">📄</td>
+            <td><b>La nostra storia</b><div class="muted" style="font-size: 12px;">Approfondimento storico — sotto Chi siamo</div></td>
+            <td class="muted"><code class="slug">/chi-siamo/la-nostra-storia</code></td>
+            <td class="muted" style="font-size: 13px;">Libera</td>
+            <td><span class="status-pill status-pill--ok">Pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">05/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a><span style="margin-left: 12px;"><a href="#" style="color: var(--danger);">Elimina</a></span></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">📄</td>
+            <td><b>Open Day 2026</b><div class="muted" style="font-size: 12px;">Pagina evento con form prenotazione visita</div></td>
+            <td class="muted"><code class="slug">/open-day-2026</code></td>
+            <td class="muted" style="font-size: 13px;">Libera</td>
+            <td><span class="status-pill status-pill--warn">Non pubblicato</span></td>
+            <td class="muted" style="font-size: 13px;">09/06/2026</td>
+            <td class="actions"><a href="#">Modifica →</a><span style="margin-left: 12px;"><a href="#" style="color: var(--danger);">Elimina</a></span></td>
+          </tr>
+          <tr>
+            <td style="font-size: 22px;">📄</td>
+            <td><b>Diventa partner</b><div class="muted" style="font-size: 12px;">Landing per aziende interessate a sponsorizzare percorsi</div></td>
+            <td class="muted"><code class="slug">/diventa-partner</code></td>
+            <td class="muted" style="font-size: 13px;">Libera</td>
+            <td><span class="status-pill status-pill--gray">Archiviata</span></td>
+            <td class="muted" style="font-size: 13px;">15/03/2026</td>
+            <td class="actions"><a href="#">Modifica →</a><span style="margin-left: 12px;"><a href="#" style="color: var(--danger);">Elimina</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">
+      I <b>contenuti dinamici</b> (corsi, servizi imprese, aree tematiche, marchi clienti, sedi, persone) non si modificano qui:
+      hanno la loro voce dedicata in sidebar (es. <a href="mockup.html">🎓 Scuola professionale</a>, <a href="mockup-imprese.html">🏭 Imprese</a>, <a href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>).
+      I testi della pagina <b>Blog</b> (titolo, intro) si gestiscono dalla sezione <b>Blog</b> → «Testi della pagina Blog».
+      Lo <b>stato</b> di una pagina («Non pubblicato» / «Archiviata») la esclude dal sito: l'aggiornamento è automatico.
+      Le <b>Pagine create da te</b> diventano pagine vere del sito (con URL e SEO propri) e vanno online automaticamente alla pubblicazione.
+      Cliccando <code>+ Nuova pagina</code> si apre un wizard con 3 opzioni per Fondazione:
+      <b>📄 Pagina libera</b> (landing/articolo istituzionale con URL e SEO propri),
+      <b>🎓 Indice area tematica</b> (sotto una macro corsi, es. <code>/scuola-professionale/alimentare/</code>),
+      <b>🏭 Pagina marchio/partner</b> (vetrina di un'azienda partner della Fondazione).
+    </p>
+  </main>
+</div>
+
+</body>
+</html>

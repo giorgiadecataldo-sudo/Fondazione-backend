@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Imprese (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #094a25; }
+    input[type=text], select { font-family: var(--font); font-size: 14px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: white; color: var(--ink); }
+    input:focus, select:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .table tr:hover td { background: var(--bg); }
+    .table .actions { white-space: nowrap; text-align: right; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .badge--green { background: var(--green-tint); color: var(--green); }
+    .badge--yellow { background: #fff3d6; color: #8c6c00; }
+    .badge--gray { background: var(--line); color: var(--muted); }
+    .badge--blue { background: #dbeafe; color: #1e40af; }
+    .badge--purple { background: #ede9fe; color: #5b21b6; }
+    .muted { color: var(--muted); }
+    .thumb { width: 50px; height: 50px; border-radius: 6px; object-fit: cover; background: var(--surface); display: block; }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface); color: var(--ink);
+      padding: 2px 8px; border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 1000px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: white; border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi__label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+    .kpi__value { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--green); }
+    .kpi__sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>🏭 Imprese</b>. <b>Entità separata dai corsi</b>: schede di servizi/offerte alle aziende
+  con campi specifici (settore, dimensione, fondo interprofessionale, finanziamento). Tabella DB nuova:
+  <code>business_services</code>.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi · Persone</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <div class="sidebar__section">Servizi · Aziende</div>
+      <a class="sidebar__link active" href="mockup-imprese.html">🏭 Imprese</a>
+      <hr class="sidebar__sep" />
+      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="#">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>Servizi per le imprese</h1>
+        <p class="sub">Formazione finanziata, apprendistato, tirocini su misura, consulenza. Rivolto ad <b>aziende</b>, non a singole persone.</p>
+      </div>
+      <a href="mockup-impresa-edit.html"><button class="primary">+ Nuovo servizio</button></a>
+    </div>
+
+    <!-- KPI strip — solo info, per dare un colpo d'occhio. Sotto, lista. -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi__label">Servizi pubblicati</div>
+        <div class="kpi__value">7</div>
+        <div class="kpi__sub">su 9 totali (2 in bozza)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Richieste mese</div>
+        <div class="kpi__value">12</div>
+        <div class="kpi__sub">via form "Contatta per impresa"</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Aziende contattate</div>
+        <div class="kpi__value">8</div>
+        <div class="kpi__sub">distinte negli ultimi 30 gg</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Fondo più richiesto</div>
+        <div class="kpi__value">Fondimpresa</div>
+        <div class="kpi__sub">5 / 12 richieste</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="row" style="gap: 16px; flex-wrap: wrap;">
+        <div style="flex: 1 1 240px; min-width: 200px;">
+          <label>Cerca</label>
+          <input type="text" placeholder="Titolo, settore, fondo…" />
+        </div>
+        <div>
+          <label>Tipologia servizio</label>
+          <select>
+            <option>Tutte</option>
+            <option>Corso a catalogo</option>
+            <option>Corso su misura</option>
+            <option>Apprendistato di II livello</option>
+            <option>Tirocinio formativo</option>
+            <option>Consulenza occupazionale</option>
+          </select>
+        </div>
+        <div>
+          <label>Settore destinatari</label>
+          <select>
+            <option>Tutti</option>
+            <option>Metalmeccanico</option>
+            <option>Alimentare</option>
+            <option>Servizi / terziario</option>
+            <option>Edilizia</option>
+            <option>Sanità / socio-sanitario</option>
+          </select>
+        </div>
+        <div>
+          <label>Fondo interprofessionale</label>
+          <select>
+            <option>Tutti</option>
+            <option>Fondimpresa</option>
+            <option>Fondoprofessioni</option>
+            <option>For.te.</option>
+            <option>Fondartigianato</option>
+            <option>Nessuno (a pagamento)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="muted" style="margin: 0 0 12px; font-size: 13px;">9 servizi</div>
+
+    <div class="card" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Titolo servizio</th>
+            <th>Tipologia</th>
+            <th>Settore destinatari</th>
+            <th>Fondo</th>
+            <th>Finanziamento</th>
+            <th>Stato</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="width: 60px;"><div class="thumb" style="background: linear-gradient(135deg, #1e40af, #1e3a8a);"></div></td>
+            <td>
+              <b>Formazione finanziata Fondimpresa · Industria 4.0</b>
+              <span class="badge badge--green" style="margin-left: 8px;">EVIDENZA</span>
+              <div class="muted" style="font-size: 12px;">/imprese/fondimpresa-industria-40</div>
+            </td>
+            <td><span class="pill">Corso su misura</span></td>
+            <td>Metalmeccanico</td>
+            <td><span class="badge badge--blue">Fondimpresa</span></td>
+            <td><span class="badge badge--green">100% finanziato</span></td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);"></div></td>
+            <td>
+              <b>Apprendistato professionalizzante (II livello)</b>
+              <div class="muted" style="font-size: 12px;">/imprese/apprendistato-ii-livello</div>
+            </td>
+            <td><span class="pill">Apprendistato II livello</span></td>
+            <td>Tutti i settori</td>
+            <td><span class="badge badge--gray">—</span></td>
+            <td><span class="badge badge--green">100% finanziato</span></td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #10b981, #065f46);"></div></td>
+            <td>
+              <b>Tirocinio formativo extracurricolare</b>
+              <div class="muted" style="font-size: 12px;">/imprese/tirocinio-extracurricolare</div>
+            </td>
+            <td><span class="pill">Tirocinio formativo</span></td>
+            <td>Tutti i settori</td>
+            <td><span class="badge badge--gray">—</span></td>
+            <td><span class="badge badge--yellow">Voucher regionale</span></td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #f59e0b, #b45309);"></div></td>
+            <td>
+              <b>Sicurezza sul lavoro · Pacchetto per aziende metalmeccaniche</b>
+              <div class="muted" style="font-size: 12px;">/imprese/pacchetto-sicurezza-metalmeccanica</div>
+            </td>
+            <td><span class="pill">Corso a catalogo</span></td>
+            <td>Metalmeccanico</td>
+            <td><span class="badge badge--blue">Fondimpresa</span></td>
+            <td><span class="badge badge--green">100% finanziato</span></td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #ec4899, #9d174d);"></div></td>
+            <td>
+              <b>Formazione finanziata Fondoprofessioni · Studi e libera professione</b>
+              <div class="muted" style="font-size: 12px;">/imprese/fondoprofessioni-studi</div>
+            </td>
+            <td><span class="pill">Corso a catalogo</span></td>
+            <td>Servizi / terziario</td>
+            <td><span class="badge badge--purple">Fondoprofessioni</span></td>
+            <td><span class="badge badge--green">100% finanziato</span></td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #06b6d4, #0e7490);"></div></td>
+            <td>
+              <b>Consulenza occupazionale · Analisi fabbisogno formativo</b>
+              <div class="muted" style="font-size: 12px;">/imprese/consulenza-fabbisogno</div>
+            </td>
+            <td><span class="pill">Consulenza</span></td>
+            <td>Tutti i settori</td>
+            <td><span class="badge badge--gray">—</span></td>
+            <td>A preventivo</td>
+            <td><span class="badge badge--green">Pubblicato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: linear-gradient(135deg, #84cc16, #3f6212);"></div></td>
+            <td>
+              <b>HACCP per aziende alimentari</b>
+              <div class="muted" style="font-size: 12px;">/imprese/haccp-aziende-alimentari</div>
+            </td>
+            <td><span class="pill">Corso a catalogo</span></td>
+            <td>Alimentare</td>
+            <td><span class="badge badge--blue">Fondimpresa</span></td>
+            <td><span class="badge badge--green">100% finanziato</span></td>
+            <td><span class="badge badge--yellow">Programmato</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: var(--surface);"></div></td>
+            <td>
+              <b style="color: var(--muted);">Pacchetto formazione per aziende edili</b>
+              <div class="muted" style="font-size: 12px;">/imprese/pacchetto-edilizia</div>
+            </td>
+            <td>—</td>
+            <td>Edilizia</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge--gray">Bozza</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+          <tr>
+            <td><div class="thumb" style="background: var(--surface);"></div></td>
+            <td>
+              <b style="color: var(--muted);">Servizio outplacement post-licenziamento collettivo</b>
+              <div class="muted" style="font-size: 12px;">/imprese/outplacement</div>
+            </td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge badge--gray">Bozza</span></td>
+            <td class="actions"><a href="mockup-impresa-edit.html">Modifica</a> · <a href="#" style="color: var(--danger);">Elimina</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-soft);">
+      <p class="muted" style="font-size: 13px;">
+        ✦ <b>Perché è una sezione separata dai corsi.</b> Un "servizio per impresa" ha campi diversi da un corso:
+        ha bisogno del <b>settore destinatari</b> (filtra le aziende per cui ha senso), della <b>dimensione azienda</b> di riferimento,
+        del <b>fondo interprofessionale</b> che lo finanzia (impatta totalmente sul prezzo per l'azienda), del <b>tipo di
+        finanziamento</b> (gratuito vs voucher vs a preventivo), e del <b>contatto referente</b>. Tutti questi campi
+        non hanno senso nei corsi per le persone (Scuola pro/Adulti/Lavoro). Tabella DB dedicata:
+        <code>business_services</code>; route admin <code>/imprese</code>; pubblico <code>/imprese/&lt;slug&gt;/</code>.
+      </p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

@@ -4,6 +4,7 @@ import { aiTranslate } from "../lib/translate";
 import type { FieldDef } from "../pages/pageSchemas";
 import ImagePicker from "./ImagePicker";
 import FilePicker from "./FilePicker";
+import RichTextEditor from "./RichTextEditor";
 import { SITE_BASE } from "../lib/base";
 import { cryptoId } from "../lib/ids";
 
@@ -90,7 +91,7 @@ export function FieldRenderer({ field, value, onChange, pageSlug, translating, s
         </div>
       );
     }
-    if (field.kind === "file") {
+    if (field.kind === "file" || field.kind === "select") {
       return (
         <div style={{ marginBottom: 12 }}>
           <label>{field.label}</label>
@@ -148,7 +149,7 @@ export function FieldRenderer({ field, value, onChange, pageSlug, translating, s
       if (!src.trim()) return;
       setAiBusy(true); setAiErr(null);
       try {
-        const v = await aiTranslate(src, current, { format: field.kind === "richtext" ? "html" : "text" });
+        const v = await aiTranslate(src, current, { format: (field.kind === "richtext" || field.kind === "wysiwyg") ? "html" : "text" });
         if (v) onChange(v);
       } catch (e: any) { setAiErr(e?.message || String(e)); }
       finally { setAiBusy(false); }
@@ -193,6 +194,27 @@ export function FieldRenderer({ field, value, onChange, pageSlug, translating, s
         <label>{field.label}</label>
         {field.hint && <div className="muted" style={{ fontSize: 12, marginTop: -2, marginBottom: 6 }}>{field.hint}</div>}
         <FilePicker value={value} onChange={onChange} defaultTag={pageSlug} />
+      </div>
+    );
+  }
+  if (field.kind === "wysiwyg") {
+    return (
+      <div style={{ marginBottom: 14 }}>
+        {!hideLabel && <label>{field.label}</label>}
+        {field.hint && <div className="muted" style={{ fontSize: 12, marginTop: -2, marginBottom: 6 }}>{field.hint}</div>}
+        <RichTextEditor value={value ?? ""} onChange={onChange} />
+      </div>
+    );
+  }
+  if (field.kind === "select") {
+    return (
+      <div style={{ marginBottom: 14 }}>
+        {!hideLabel && <label>{field.label}</label>}
+        {field.hint && <div className="muted" style={{ fontSize: 12, marginTop: -2, marginBottom: 6 }}>{field.hint}</div>}
+        <select value={value ?? ""} onChange={e => onChange(e.target.value || null)}>
+          <option value="">— scegli —</option>
+          {(field.options || []).map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
       </div>
     );
   }

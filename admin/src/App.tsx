@@ -9,8 +9,8 @@ import ProductsList from "./pages/ProductsList";
 import ProductForm from "./pages/ProductForm";
 // Fork Fondazione: CoursesList/CourseForm sostituiscono ProductsList/ProductForm
 // nelle rotte pubbliche (la voce unica /products del template è splittata in
-// /scuola-pro, /formazione-adulti, /formazione-lavoro — una per macro-area
-// didattica). ProductsList/ProductForm restano importati come riferimento.
+// /scuola-pro, /formazione-lavoro e /imprese — una per sezione didattica).
+// ProductsList/ProductForm restano importati come riferimento.
 import CoursesList from "./pages/CoursesList";
 import CourseForm from "./pages/CourseForm";
 import NewsList from "./pages/NewsList";
@@ -159,12 +159,14 @@ export default function App() {
         <Route path="/scuola-pro"            element={<CoursesList macroSlug="scuola-professionale" />} />
         <Route path="/scuola-pro/new"        element={<CourseForm  macroSlug="scuola-professionale" />} />
         <Route path="/scuola-pro/:id"        element={<CourseForm />} />
-        <Route path="/formazione-adulti"     element={<CoursesList macroSlug="formazione-adulti" />} />
-        <Route path="/formazione-adulti/new" element={<CourseForm  macroSlug="formazione-adulti" />} />
-        <Route path="/formazione-adulti/:id" element={<CourseForm />} />
-        <Route path="/formazione-lavoro"     element={<CoursesList macroSlug="formazione-per-il-lavoro" />} />
-        <Route path="/formazione-lavoro/new" element={<CourseForm  macroSlug="formazione-per-il-lavoro" />} />
+        <Route path="/formazione-lavoro"     element={<CoursesList macroSlug="formazione-per-il-lavoro" entityType="program" />} />
+        <Route path="/formazione-lavoro/new" element={<CourseForm  macroSlug="formazione-per-il-lavoro" entityType="program" />} />
         <Route path="/formazione-lavoro/:id" element={<CourseForm />} />
+        {/* Formazione per le imprese: entità a sé (entity_type='business_service'),
+            senza macro/area — lista filtrata per entity_type. */}
+        <Route path="/imprese"       element={<CoursesList entityType="business_service" title="Formazione per le imprese" />} />
+        <Route path="/imprese/new"   element={<CourseForm  entityType="business_service" />} />
+        <Route path="/imprese/:id"   element={<CourseForm />} />
         <Route path="/products"       element={<ProductsList />} />
         <Route path="/products/new"   element={<ProductForm />} />
         <Route path="/products/:id"   element={<ProductForm />} />

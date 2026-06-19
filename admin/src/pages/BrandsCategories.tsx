@@ -5,6 +5,9 @@ import { notifyPublish } from "../lib/createEntity";
 import { useLocale } from "../lib/locale";
 import ListTranslationEditor from "../components/ListTranslationEditor";
 import ImagePicker from "../components/ImagePicker";
+import FieldSchemaBuilder from "../components/FieldSchemaBuilder";
+import type { FieldDef } from "./pageSchemas";
+import { FIELD_SCHEMA_PRESETS } from "../data/imprese-field-schemas";
 
 interface Brand {
   id: string; slug: string; name: string; group_name: string;
@@ -14,6 +17,8 @@ interface Brand {
 interface Category {
   id: string; slug: string; name: string; kind: "nuovo" | "usato" | "noleggio" | "entrambi"; sort_order: number;
   intro?: string | null; intro_h2?: string | null; parent_id?: string | null; hero_image?: string | null; intro_image?: string | null;
+  // OSF: schema custom dei campi corso dell'area (L2) + colore-tema di categoria.
+  field_schema?: FieldDef[] | null; accent?: string | null;
 }
 interface Label {
   id: string; slug: string; name: string; sort_order: number;
@@ -193,6 +198,9 @@ function CategoriesPanel({ scope }: { scope: "macro" | "sub" }) {
       parent_id: editing.parent_id ?? null,
       hero_image: editing.hero_image ?? null,
       intro_image: editing.intro_image ?? null,
+      // OSF: solo le aree (sotto-categorie) portano lo schema custom; le macro no.
+      field_schema: isMacro ? [] : (editing.field_schema ?? []),
+      accent: editing.accent || null,
     };
     const { error } = editing.id
       ? await sb.from("categories").update(payload).eq("id", editing.id)
@@ -296,6 +304,27 @@ function CategoriesPanel({ scope }: { scope: "macro" | "sub" }) {
               defaultTag={editing.kind || "usato"} altPlaceholder={editing.name} />
             <p className="sub" style={{ margin: "4px 0 0" }}>A destra del testo. Vuoto = nessuna foto. Online dopo il salvataggio (pochi minuti).</p>
           </div>
+          {!isMacro && (
+            <>
+              <div style={{ marginTop: 10 }}>
+                <label>Colore-tema dell'area (accento)</label>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <input type="color" value={editing.accent || "#1D4FBE"}
+                    onChange={e => setEditing({ ...editing, accent: e.target.value })}
+                    style={{ width: 44, height: 32, padding: 0, border: "1px solid var(--line)", borderRadius: 6 }} />
+                  <input type="text" value={editing.accent ?? ""} placeholder="#1D4FBE (vuoto = blu istituzionale)"
+                    onChange={e => setEditing({ ...editing, accent: e.target.value || null })} style={{ maxWidth: 220 }} />
+                  {editing.accent && <button type="button" className="ghost" onClick={() => setEditing({ ...editing, accent: null })}>Reimposta</button>}
+                </div>
+                <p className="sub" style={{ margin: "4px 0 0" }}>Usato come <code>--accent</code> nelle pagine corso di quest'area.</p>
+              </div>
+              <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid var(--line-soft)" }}>
+                <label style={{ marginBottom: 8 }}>Campi di questa area</label>
+                <FieldSchemaBuilder value={editing.field_schema} presets={FIELD_SCHEMA_PRESETS}
+                  onChange={fs => setEditing({ ...editing, field_schema: fs })} />
+              </div>
+            </>
+          )}
           <div className="form-actions">
             <button className="ghost" onClick={() => setEditing(null)}>Annulla</button>
             <button className="primary" onClick={save}>Salva</button>

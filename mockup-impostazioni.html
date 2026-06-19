@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Impostazioni sito (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #bd1d2e; --green-bright: #e2434f; --green-tint: #fbe9eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #951725; }
+    button.ghost { background: transparent; }
+    input[type=text], input[type=number], input[type=email], input[type=tel], select, textarea {
+      font-family: var(--font); font-size: 14px; width: 100%;
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 8px 10px; background: white; color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
+    small.helper { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; display: block; margin-top: 4px; }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; max-width: 880px; }
+    .settabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
+    .settab { padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--muted); border: 0; background: transparent; border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+    .settab:hover { color: var(--ink); }
+    .settab.active { color: var(--green); border-bottom-color: var(--green); }
+    #pane-generali > .card { margin-bottom: 16px; }
+    #pane-generali h3 { margin: 0 0 12px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0; color: var(--ink); }
+    .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1100px) { .panel-grid { grid-template-columns: 1fr; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .table tr:hover td { background: var(--bg); }
+    .table .actions { white-space: nowrap; text-align: right; }
+    .muted { color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+    .badge--green { background: var(--green-tint); color: var(--green); }
+    .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--green); cursor: pointer; font-weight: 600; }
+    .linklike.danger { color: var(--danger); }
+    .map-mock { position: relative; height: 200px; border-radius: var(--radius-sm); border: 1px solid var(--line); overflow: hidden; background:
+      repeating-linear-gradient(0deg, #e7ece6 0 24px, #e1e7df 24px 25px),
+      repeating-linear-gradient(90deg, #e7ece6 0 24px, #e1e7df 24px 25px); }
+    .map-mock__pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); font-size: 30px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+    .map-mock__coords { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.92); padding: 4px 8px; border-radius: 4px; font-size: 12px; color: var(--ink); }
+    .map-mock__search { position: absolute; left: 10px; right: 10px; top: 10px; }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .footnote { font-size: 13px; color: var(--muted); max-width: 880px; margin-top: 24px; line-height: 1.6; }
+    .footnote b { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>⚙️ Impostazioni sito</b> › tab <b>Sedi &amp; Persone</b>. Anagrafica delle <b>Sedi</b> (mostrate sul sito: contatti, footer, mappa)
+  e <b>rubrica delle persone/referenti</b> riusata nelle pagine corso.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="mockup-media.html">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="mockup-form-contatto.html">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link active" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>Impostazioni sito</h1>
+        <p class="sub">Configurazione globale: identità, SEO, social, analytics, dati strutturati, sedi e persone.</p>
+      </div>
+      <button class="primary">Salva impostazioni</button>
+    </div>
+
+    <div class="settabs">
+      <button class="settab active" data-pane="generali">Generali</button>
+      <button class="settab" data-pane="sedi">📍 Sedi &amp; Persone</button>
+    </div>
+
+    <!-- ===================== TAB GENERALI ===================== -->
+    <div id="pane-generali">
+
+      <div class="card">
+        <h3>Identità del sito</h3>
+        <div class="form-grid">
+          <div><label>Nome sito</label><input type="text" value="Fondazione OSF" /></div>
+          <div><label>URL pubblico (con https://)</label><input type="text" value="https://www.fondazioneosf.it" /></div>
+          <div class="full"><label>Descrizione di default (quando una pagina non ne ha una propria)</label><textarea rows="2">Fondazione Opera Sacra Famiglia: scuola professionale, formazione per il lavoro e le imprese, servizi alla persona a Pordenone.</textarea></div>
+          <div class="full"><label>Foto OG di default (social, quando una pagina non ne ha una propria)</label>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px; border:1px dashed var(--line); border-radius:var(--radius-sm); background:var(--bg);">
+              <div style="width:72px; height:48px; border-radius:4px; background:linear-gradient(135deg,#bd1d2e,#e2434f);"></div>
+              <span class="muted" style="font-size:13px;">fondazione-osf-og.jpg</span>
+              <button class="ghost">Cambia da Media</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Lingue del sito</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Scegli la lingua principale e quali altre attivare. Il selettore lingue compare solo con almeno 2 lingue.</p>
+        <div class="form-grid">
+          <div><label>Lingua principale</label><select><option selected>Italiano (it)</option></select></div>
+        </div>
+        <p class="muted" style="font-size:12px; margin-top:8px;">Sito monolingua: il selettore lingue non è mostrato. <a href="#">+ Aggiungi lingua</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Social</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Compaiono come icone nel footer e nei dati strutturati (JSON-LD <code>sameAs</code>). Lascia vuoto per nascondere.</p>
+        <div class="form-grid">
+          <div><label>Facebook URL</label><input type="text" value="https://facebook.com/fondazioneosf" /></div>
+          <div><label>Instagram URL</label><input type="text" value="https://instagram.com/fondazioneosf" /></div>
+          <div><label>LinkedIn URL</label><input type="text" value="" /></div>
+          <div><label>YouTube URL</label><input type="text" value="" /></div>
+          <div><label>Twitter / X handle</label><input type="text" value="" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Analytics &amp; verifica</h3>
+        <div class="form-grid">
+          <div><label>Google Search Console — codice verifica</label><input type="text" value="" placeholder="valore content del meta" /></div>
+          <div><label>Google Analytics ID</label><input type="text" value="" placeholder="G-XXXXXXX" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Risposta automatica predefinita</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Email di conferma inviata a chi compila un form, quando il form non ne ha una propria (override in «Form di contatto»).</p>
+        <div class="form-grid">
+          <div class="full"><label>Oggetto</label><input type="text" value="Abbiamo ricevuto la tua richiesta" /></div>
+          <div class="full"><label>Testo</label><textarea rows="4">Grazie per averci contattato. Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.</textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sitemap &amp; robots.txt</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">La <b>sitemap</b> si gestisce in <a href="#">🗺️ Sitemap</a>. Il <code>robots.txt</code> qui sotto è servito su <code>/robots.txt</code>.</p>
+        <textarea rows="4" style="font-family:monospace; font-size:13px;">User-agent: *
+Allow: /
+Sitemap: https://www.fondazioneosf.it/sitemap.xml</textarea>
+      </div>
+
+      <div class="card">
+        <h3>Breadcrumb</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Briciole di pane sotto l'header in ogni pagina interna (mai in home). L'etichetta per pagina si imposta in «Pagine».</p>
+        <div class="form-grid">
+          <div><label style="display:flex; align-items:center; gap:6px; margin-bottom:0; text-transform:none; letter-spacing:0; color:var(--ink); font-size:14px; font-weight:400;"><input type="checkbox" checked style="width:auto;" /> Mostra breadcrumb</label></div>
+          <div><label>Etichetta "Home"</label><input type="text" value="Home" /></div>
+          <div><label>Separatore</label><input type="text" value="/" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>JSON-LD Organization (dati strutturati globali)</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Iniettato nell'<code>&lt;head&gt;</code> di ogni pagina (chi sei, indirizzo, social). Modifica solo se sai cosa fai: dev'essere JSON valido.</p>
+        <textarea rows="7" style="font-family:monospace; font-size:12px;">{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Fondazione OSF",
+  "url": "https://www.fondazioneosf.it",
+  "address": "Viale de La Comina 25, 33170 Pordenone"
+}</textarea>
+      </div>
+
+      <div class="card">
+        <h3>🛡️ Anti-spam (Google reCAPTCHA v3)</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">Protegge i form dallo spam, in modo invisibile. Inserisci Site key (pubblica) e Secret key (privata); finché vuote, vale solo l'honeypot.</p>
+        <div class="form-grid">
+          <div class="full"><label>Site key (pubblica)</label><input type="text" value="" placeholder="6Lc…" /></div>
+          <div class="full"><label>Secret key (privata)</label><input type="text" value="" placeholder="6Lc…" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pubblicazione &amp; backup</h3>
+        <p class="muted" style="font-size:13px; margin:0 0 12px;">I contenuti vanno online <b>automaticamente</b>. Forza un aggiornamento subito, oppure esporta i contenuti in JSON (archivio/ispezione).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="ghost">Ricostruisci ora</button>
+          <button class="ghost">⬇ Esporta contenuti (.json)</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== TAB SEDI & PERSONE ===================== -->
+    <div id="pane-sedi" style="display: none;">
+
+    <p class="sub" style="color: var(--muted); font-size: 14px; margin: -4px 0 16px; max-width: 880px;">Le <b>Sedi</b> compaiono sul sito (pagina Contatti, footer, mappa). Le <b>Persone</b> sono la rubrica dei referenti:
+      quelle con <b>«Visibile sul sito»</b> attivo compaiono nella fascia <b>«Per informazioni»</b> delle pagine corso (selezionabili dal menù referente).</p>
+
+    <div class="panel-grid">
+
+      <!-- ============================== SEDI ============================== -->
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Sedi</h3>
+          <button class="primary">+ Nuova sede</button>
+        </div>
+
+        <!-- Esempio di scheda in modifica (sede principale) -->
+        <div class="card" style="background: var(--bg); margin: 16px 0;">
+          <div class="form-grid">
+            <div class="full"><label>Nome</label><input type="text" value="Fondazione OSF — Sede centrale" /></div>
+            <div class="full"><label>Indirizzo</label><input type="text" value="Viale de La Comina 25" /></div>
+            <div><label>Città</label><input type="text" value="Pordenone" /></div>
+            <div><label>CAP</label><input type="text" value="33170" /></div>
+            <div><label>Provincia</label><input type="text" value="PN" /></div>
+            <div><label>Telefono</label><input type="tel" value="0434 361470" /></div>
+            <div class="full"><label>Email</label><input type="email" value="info@fondazioneosf.it" /></div>
+            <div class="full"><label>Orari</label><input type="text" value="Lun–Ven 8:30–13:00 / 14:00–17:30" /></div>
+            <div class="full">
+              <label>Posizione sulla mappa</label>
+              <div class="map-mock">
+                <input class="map-mock__search" type="text" value="Viale de La Comina 25, 33170 Pordenone" placeholder="Cerca indirizzo…" />
+                <div class="map-mock__pin">📍</div>
+                <div class="map-mock__coords">45.9842, 12.6962</div>
+              </div>
+              <small class="helper">Trascina il pin o cerca l'indirizzo per fissare le coordinate mostrate nella mappa del sito.</small>
+            </div>
+            <div>
+              <label style="display:flex; align-items:center; gap:6px; margin-bottom:0; text-transform:none; letter-spacing:0; color:var(--ink); font-size:14px; font-weight:400;">
+                <input type="checkbox" checked style="width:auto;" /> Sede principale
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="ghost">Annulla</button>
+            <button class="primary">Salva</button>
+          </div>
+        </div>
+
+        <table class="table" style="margin-top: 12px;">
+          <thead><tr><th>Sede</th><th>Città</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Fondazione OSF — Sede centrale</b><span class="badge badge--green" style="margin-left:8px;">PRINCIPALE</span><span title="45.9842, 12.6962" style="margin-left:8px;">📍</span></td>
+              <td class="muted">Pordenone</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>Sede IeFP — Scuola professionale</b><span title="45.9621, 12.6555" style="margin-left:8px;">📍</span></td>
+              <td class="muted">Pordenone</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <small class="helper" style="margin-top: 12px;">Via Felice Cavallotti 26 · 0434 553930 · segreteriaiefp@fondazioneosf.it</small>
+      </div>
+
+      <!-- ============================ PERSONE ============================ -->
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Persone <span class="muted" style="font-size:13px; font-weight:400;">— rubrica referenti</span></h3>
+          <button class="primary">+ Nuova persona</button>
+        </div>
+
+        <table class="table" style="margin-top: 16px;">
+          <thead><tr><th>Nome</th><th>Ruolo</th><th>Visibile</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Annalisa Isdraele Romano</b><div class="muted" style="font-size:12px;">segreteriaiefp@fondazioneosf.it · 0434 553930</div></td>
+              <td class="muted">Direttrice</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>Paola Biasio</b><div class="muted" style="font-size:12px;">segreteriaiefp@fondazioneosf.it</div></td>
+              <td class="muted">Responsabile IeFP</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>Alessandra Gomboso</b><div class="muted" style="font-size:12px;">agomboso@fondazioneosf.it · 0434 361470 int. 432</div></td>
+              <td class="muted">Formazione obbligatoria</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>Elisabetta Carnelos</b><div class="muted" style="font-size:12px;">ecarnelos@fondazioneosf.it · 0434 361470</div></td>
+              <td class="muted">Transizione industriale</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>dott.ssa Lorella Costalunga</b><div class="muted" style="font-size:12px;">apprendisti.fvg@fondazioneosf.it · 0434 362430</div></td>
+              <td class="muted">Apprendistato</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+            <tr>
+              <td><b>Segreteria corsi</b><div class="muted" style="font-size:12px;">infocorsi@fondazioneosf.it · 0434 361470</div></td>
+              <td class="muted">PercoRSIC</td>
+              <td>✓</td>
+              <td class="actions"><button class="linklike">Modifica</button> · <button class="linklike danger">Elimina</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Esempio di scheda persona in modifica -->
+        <div class="card" style="background: var(--bg); margin-top: 16px;">
+          <div class="form-grid">
+            <div><label>Nome</label><input type="text" value="Alessandra Gomboso" /></div>
+            <div><label>Ruolo</label><input type="text" value="Formazione obbligatoria" /></div>
+            <div><label>Email</label><input type="email" value="agomboso@fondazioneosf.it" /></div>
+            <div><label>Telefono</label><input type="tel" value="0434 361470 int. 432" /></div>
+            <div>
+              <label style="display:flex; align-items:center; gap:6px; margin-bottom:0; text-transform:none; letter-spacing:0; color:var(--ink); font-size:14px; font-weight:400;">
+                <input type="checkbox" checked style="width:auto;" /> Visibile sul sito
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="ghost">Annulla</button>
+            <button class="primary">Salva</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <p class="footnote">
+      <b>Sedi</b> → tabella <code>locations</code>: alimentano la pagina Contatti, il footer e la mappa del sito.
+      <b>Persone</b> → tabella <code>people</code>: la stessa rubrica usata dal selettore <b>referente</b> nelle pagine corso
+      (fascia «Per informazioni»). Disattivando <b>«Visibile sul sito»</b> la persona resta utilizzabile internamente ma non viene pubblicata.
+    </p>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var panes = { generali: document.getElementById("pane-generali"), sedi: document.getElementById("pane-sedi") };
+  document.querySelectorAll(".settab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".settab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      var p = t.dataset.pane;
+      Object.keys(panes).forEach(function (k) { if (panes[k]) panes[k].style.display = (k === p) ? "" : "none"; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

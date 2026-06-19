@@ -108,8 +108,8 @@ export default function Layout() {
               ...) condivisa fra le macro. */}
           <div className="sidebar__section">Corsi</div>
           {on("courses_scuola_pro")        && <NavLink to="/scuola-pro"        className={linkCls}>🎓 Scuola professionale</NavLink>}
-          {on("courses_formazione_adulti") && <NavLink to="/formazione-adulti" className={linkCls}>👤 Formazione adulti</NavLink>}
           {on("courses_formazione_lavoro") && <NavLink to="/formazione-lavoro" className={linkCls}>💼 Formazione per il lavoro</NavLink>}
+          {on("courses_imprese") && <NavLink to="/imprese" className={linkCls}>🏭 Formazione per le imprese</NavLink>}
           {on("catalog") && <NavLink to="/taxonomy"  className={linkCls}>🏷️ Aree tematiche</NavLink>}
 
           <hr className="sidebar__sep" />

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --green: #bd1d2e; --green-bright: #e2434f; --green-tint: #fbe9eb;
       --ink: #111; --muted: #6b6b6b;
       --line: #e5e5e5; --line-soft: #efefef;
       --surface: #f5f5f0; --bg: #fafaf7;
@@ -25,7 +25,7 @@
     a:hover { text-decoration: underline; }
     button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
     button.primary { background: var(--green); color: white; border-color: var(--green); }
-    button.primary:hover { background: #094a25; }
+    button.primary:hover { background: #951725; }
     button.ghost { background: transparent; }
     input[type=text], input[type=number], input[type=email], input[type=url], select, textarea {
       font-family: var(--font); font-size: 14px; width: 100%;
@@ -37,7 +37,7 @@
     label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
     small.helper { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; display: block; margin-top: 4px; }
     .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
     .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
     .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
     .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
@@ -103,13 +103,16 @@
     /* Corso accordion: ogni corso del programma è una riga accordion ripetibile.
        Riproduce la lista "Corsi PiAzZA-GOL in programma" del sito reale: titolo,
        descrizione breve, avvio (data), durata, frequenza, orari, link scheda. */
-    .course-acc { border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; margin-bottom: 10px; overflow: hidden; }
-    .course-acc__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); background: var(--bg); cursor: pointer; }
-    .course-acc__handle { color: var(--muted); cursor: grab; }
-    .course-acc__title { font-weight: 700; flex: 1; text-transform: uppercase; font-size: 13px; letter-spacing: .03em; color: #1e40af; }
-    .course-acc__actions { display: flex; gap: 6px; }
-    .course-acc__actions button { padding: 4px 8px; font-size: 12px; }
-    .course-acc__body { padding: 16px; }
+    /* Accordion "tendine" corsi — grafica unificata (riusata in tutti i mockup). */
+    .acc__item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; margin-bottom: 10px; overflow: hidden; }
+    .acc__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; }
+    .acc__item.is-open > .acc__head { background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+    .acc__caret { color: var(--muted); font-size: 12px; width: 12px; flex-shrink: 0; }
+    .acc__title { font-weight: 600; flex: 1; }
+    .acc__meta { color: var(--muted); font-size: 12px; }
+    .acc__tools { display: flex; gap: 6px; align-items: center; }
+    .acc__tools button { padding: 2px 8px; font-size: 12px; }
+    .acc__body { padding: 16px; }
     .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
     @media (max-width: 800px) { .specs-grid { grid-template-columns: 1fr; } }
 
@@ -160,6 +163,8 @@
 
     .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
     .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .hlvl { display: inline-block; background: var(--green-tint); color: var(--green); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 100px; letter-spacing: .03em; vertical-align: middle; }
+    .h-input { font-family: var(--font-display); font-size: 18px; font-weight: 700; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 4px 8px; max-width: 460px; color: var(--ink); }
   </style>
 </head>
 <body>
@@ -176,25 +181,20 @@
     </div>
     <nav class="sidebar__nav">
       <div class="sidebar__section">Contenuto</div>
-      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-media.html">🖼️ Media</a>
       <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
       <a class="sidebar__link" href="#">📰 Blog</a>
       <hr class="sidebar__sep" />
-      <div class="sidebar__section">Corsi · Persone</div>
+      <div class="sidebar__section">Corsi</div>
       <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
-      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
       <a class="sidebar__link active" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
-      <div class="sidebar__section">Servizi · Aziende</div>
-      <a class="sidebar__link" href="mockup-imprese.html">🏭 Imprese</a>
-      <hr class="sidebar__sep" />
-      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Moduli sito</div>
-      <a class="sidebar__link" href="#">🧭 Menù sito</a>
-      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
       <a class="sidebar__link" href="#">❓ FAQ</a>
       <a class="sidebar__link" href="#">📢 Banner</a>
-      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <a class="sidebar__link" href="mockup-form-contatto.html">📝 Form di contatto</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Legale</div>
       <a class="sidebar__link" href="#">📜 Policy</a>
@@ -202,10 +202,11 @@
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Richieste</div>
       <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Sistema</div>
       <a class="sidebar__link" href="#">🗺️ Sitemap</a>
-      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
       <a class="sidebar__link" href="#">👥 Utenti</a>
     </nav>
   </aside>
@@ -224,11 +225,11 @@
         <p class="sub">
           <span class="pill pill--locked">Macro: Formazione per il lavoro</span>
           <span class="pill pill--blue" style="margin-left: 8px;">💶 PNRR · Regione FVG</span>
-          <span class="muted" style="margin-left: 8px;">· URL: /formazione-adulti/formazione-per-il-lavoro/piazza-gol/</span>
+          <span class="muted" style="margin-left: 8px;">· URL: /formazione-per-il-lavoro/piazza-gol/</span>
         </p>
       </div>
       <div class="row">
-        <a href="https://fondazioneosf.it/formazione-adulti/formazione-per-il-lavoro/piazza-gol/" target="_blank" rel="noopener">↗ Vedi sul sito</a>
+        <a href="https://fondazioneosf.it/formazione-per-il-lavoro/piazza-gol/" target="_blank" rel="noopener">↗ Vedi sul sito</a>
         <button class="ghost">Annulla</button>
         <button class="primary">Salva modifiche</button>
       </div>
@@ -241,12 +242,12 @@
         <div>
           <label>Pre-titolo (eyebrow) *</label>
           <input type="text" value="PiAzZA – GOL" />
-          <small class="helper">Mostrato sopra al titolo in blu. <span class="pf-tag">data-pf-prose="eyebrow"</span></small>
+          <small class="helper">Mostrato sopra al titolo in blu.</small>
         </div>
         <div>
           <label>Titolo della pagina *</label>
           <input type="text" value="Formazione gratuita per il lavoro" />
-          <small class="helper">H1 grande in hero. <span class="pf-tag">data-pf-prose="title"</span></small>
+          <small class="helper">H1 grande in hero.</small>
         </div>
         <div>
           <label>Slug URL *</label>
@@ -267,14 +268,15 @@
         <div class="col-2">
           <label>Paragrafo di apertura *</label>
           <textarea rows="4">PiAzZA-GOL è il programma di formazione gratuito della Regione Friuli Venezia Giulia che offre corsi professionalizzanti, di riqualificazione e competenze trasversali per migliorare occupabilità e inserimento lavorativo degli adulti.</textarea>
-          <small class="helper">Mostrato sotto al titolo, prima delle due card-sezione. L'illustrazione decorativa di destra (alberi blu) è di default per tutte le pagine programma e si gestisce in <a href="#">⚙️ Impostazioni sito</a>. <span class="pf-tag">data-pf-prose="intro_text"</span></small>
+          <small class="helper">Mostrato sotto al titolo, prima delle due card-sezione. L'illustrazione decorativa di destra (alberi blu) è di default per tutte le pagine programma e si gestisce in <a href="#">⚙️ Impostazioni sito</a>.</small>
         </div>
       </div>
     </div>
 
     <!-- ============== 3. A CHI È RIVOLTO ============== -->
     <div class="card">
-      <h2>"A chi è rivolto il programma" <span class="h2-sub">Card con icona euro + paragrafo</span></h2>
+      <h2>H2 · «A chi è rivolto il programma»</h2>
+      <input type="text" value="A chi è rivolto il programma" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
       <div class="section-icon-row">
         <div class="section-icon-row__icon">💵</div>
         <div class="section-icon-row__body">
@@ -288,19 +290,19 @@
           </select>
           <label style="margin-top: 12px;">Titolo della card</label>
           <input type="text" value="A chi è rivolto il programma" />
-          <small class="helper"><span class="pf-tag">data-pf-prose="target_title"</span></small>
           <label style="margin-top: 12px;">Testo</label>
           <textarea rows="5">Per partecipare ai corsi del Catalogo professionalizzante PiAzZA GOL è necessario avere la residenza o il domicilio in Friuli Venezia Giulia.
 Le persone occupate possono rivolgersi direttamente all'ente di formazione Fondazione OSF.
 Le persone disoccupate possono accedere ai corsi del programma PIAZZA GOL rivolgendosi al Centro per l'impiego.</textarea>
-          <small class="helper">Mantieni gli a-capo dove servono. <span class="pf-tag">data-pf-prose="target_text"</span></small>
+          <small class="helper">Mantieni gli a-capo dove servono.</small>
         </div>
       </div>
     </div>
 
     <!-- ============== 4. COME ISCRIVERSI ============== -->
     <div class="card">
-      <h2>"Come iscriversi" <span class="h2-sub">Card con icona + paragrafo + referente con i suoi contatti</span></h2>
+      <h2>H2 · «Come iscriversi»</h2>
+      <input type="text" value="Come iscriversi" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
       <div class="section-icon-row">
         <div class="section-icon-row__icon">⏱</div>
         <div class="section-icon-row__body">
@@ -316,7 +318,6 @@ Le persone disoccupate possono accedere ai corsi del programma PIAZZA GOL rivolg
           <input type="text" value="Come iscriversi" />
           <label style="margin-top: 12px;">Testo introduttivo</label>
           <textarea rows="2">Alla Fondazione OSF è a disposizione un referente per approfondire tale opportunità ed aiutarti a capire meglio come funziona.</textarea>
-          <small class="helper"><span class="pf-tag">data-pf-prose="howto_text"</span></small>
         </div>
       </div>
 
@@ -381,62 +382,43 @@ Le persone disoccupate possono accedere ai corsi del programma PIAZZA GOL rivolg
           <div class="col-2">
             <label>Email</label>
             <input type="email" value="infocorsi@fondazioneosf.it" />
-            <small class="helper"><span class="pf-tag">data-pf-list="contacts"</span></small>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ============== 5. CORSI IN PROGRAMMA ============== -->
-    <div class="card">
-      <h2>Corsi PiAzZA-GOL in programma <span class="h2-sub">Lista accordion · ogni voce è un corso con propria scheda + form iscrizione</span></h2>
+    <div class="card" style="border-left: 3px solid var(--green);">
+      <h2>H2 · «Corsi del programma»</h2>
+      <input type="text" value="Corsi del programma" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
+      <p class="muted" style="font-size: 13px; margin: 0 0 16px;">Ogni corso ha la sua scheda (descrizione, avvio, durata, frequenza, orari) e il link di iscrizione. Aggiungi, riordina o elimina.</p>
 
-      <p class="muted" style="font-size: 13px; margin-top: -8px; margin-bottom: 16px;">
-        Ogni corso è un record separato in DB. <b>I corsi appaiono qui in accordion</b> sulla pagina pubblica
-        (espandibile con freccia ↓); il bottone <b>"Visualizza scheda"</b> apre la pagina-dettaglio del corso,
-        <b>"Iscriviti al corso"</b> apre il form di iscrizione (slot form contatto). Per modificare i campi di un singolo corso
-        clicca <b>Modifica</b> nell'accordion: si apre il form corso standard.
-      </p>
-
-      <!-- Corso 1 — espanso come nel sito -->
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Tecniche di Programmazioni Meccaniche</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <!-- Corso 1 — espanso -->
+      <div class="acc__item is-open">
+        <div class="acc__head">
+          <span class="acc__caret">&#9662;</span>
+          <span class="acc__title">Tecniche di Programmazioni Meccaniche</span>
+          <span class="acc__tools">
+            <button class="ghost">&uarr;</button>
+            <button class="ghost">&darr;</button>
+            <button class="ghost" style="color: var(--danger);">&times;</button>
+          </span>
         </div>
-        <div class="course-acc__body">
+        <div class="acc__body">
           <div class="form-grid">
             <div class="col-2">
-              <label>Descrizione breve (sotto il titolo, nell'accordion)</label>
-              <input type="text" value="Corso professionalizzanti per disoccupati" />
-              <small class="helper"><span class="pf-tag">data-pf-item-prose="card_excerpt"</span></small>
+              <label>Descrizione breve</label>
+              <input type="text" value="Corso professionalizzante per disoccupati" />
             </div>
             <div class="specs-grid col-2" style="grid-column: span 2;">
-              <div>
-                <label>AVVIO</label>
-                <input type="text" value="Data da definire" placeholder="DD/MM/AAAA o testo libero" />
-              </div>
-              <div>
-                <label>DURATA</label>
-                <input type="text" value="200 ore" />
-              </div>
-              <div>
-                <label>FREQUENZA</label>
-                <input type="text" value="Dal lunedì al venerdì" />
-              </div>
-              <div>
-                <label>ORARI</label>
-                <input type="text" value="18.30 - 21.30" />
-              </div>
+              <div><label>Avvio</label><input type="text" value="Data da definire" placeholder="DD/MM/AAAA o testo libero" /></div>
+              <div><label>Durata</label><input type="text" value="200 ore" /></div>
+              <div><label>Frequenza</label><input type="text" value="Dal lunedì al venerdì" /></div>
+              <div><label>Orari</label><input type="text" value="18.30 - 21.30" /></div>
             </div>
             <div>
               <label>URL "Visualizza scheda"</label>
-              <input type="url" value="/formazione-adulti/formazione-per-il-lavoro/piazza-gol/tecniche-programmazioni-meccaniche/" />
+              <input type="url" value="/formazione-per-il-lavoro/piazza-gol/tecniche-programmazioni-meccaniche/" />
               <small class="helper">Auto-generato dallo slug del corso.</small>
             </div>
             <div>
@@ -448,97 +430,94 @@ Le persone disoccupate possono accedere ai corsi del programma PIAZZA GOL rivolg
         </div>
       </div>
 
-      <!-- Corso 2-6 — collassati -->
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Tecniche Base di Contabilità</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <!-- Corsi 2-6 — collassati -->
+      <div class="acc__item">
+        <div class="acc__head">
+          <span class="acc__caret">&#9656;</span>
+          <span class="acc__title">Tecniche Base di Contabilità</span>
+          <span class="acc__meta">80 ore &middot; dal lun al ven</span>
         </div>
       </div>
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Principi del Digital Marketing</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <div class="acc__item">
+        <div class="acc__head">
+          <span class="acc__caret">&#9656;</span>
+          <span class="acc__title">Principi del Digital Marketing</span>
+          <span class="acc__meta">60 ore &middot; serale</span>
         </div>
       </div>
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Principi di Amministrazione del Personale</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <div class="acc__item">
+        <div class="acc__head">
+          <span class="acc__caret">&#9656;</span>
+          <span class="acc__title">Principi di Amministrazione del Personale</span>
+          <span class="acc__meta">80 ore &middot; serale</span>
         </div>
       </div>
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Smartphone Primi Passi</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <div class="acc__item">
+        <div class="acc__head">
+          <span class="acc__caret">&#9656;</span>
+          <span class="acc__title">Smartphone Primi Passi</span>
+          <span class="acc__meta">24 ore &middot; base</span>
         </div>
       </div>
-      <div class="course-acc">
-        <div class="course-acc__head">
-          <span class="course-acc__handle">⋮⋮</span>
-          <span class="course-acc__title">Preparazione all'Esame ICDL Base</span>
-          <span class="badge badge--green">Pubblicato</span>
-          <div class="course-acc__actions">
-            <button><a href="mockup-corso-edit.html" style="color: inherit;">Modifica</a></button>
-            <button class="ghost" style="color: var(--danger);">🗑</button>
-          </div>
+      <div class="acc__item">
+        <div class="acc__head">
+          <span class="acc__caret">&#9656;</span>
+          <span class="acc__title">Preparazione all'Esame ICDL Base</span>
+          <span class="acc__meta">40 ore &middot; esame ICDL</span>
         </div>
       </div>
 
-      <div class="row" style="margin-top: 16px; gap: 8px;">
-        <button class="primary">+ Aggiungi nuovo corso</button>
-        <button>+ Collega corso esistente</button>
-        <span class="muted" style="font-size: 13px; margin-left: 12px;">Trascina ⋮⋮ per riordinare l'accordion sulla pagina pubblica.</span>
-      </div>
+      <button style="margin-top: 4px;">+ Aggiungi corso</button>
     </div>
 
-    <!-- ============== 6. FINANZIAMENTO ============== -->
+        <!-- ============== 6. FINANZIAMENTO ============== -->
     <div class="card">
-      <h2>Finanziamento <span class="h2-sub">Paragrafo introduttivo + striscia loghi (obbligatori PNRR)</span></h2>
+      <h2>H2 · «Finanziamento»</h2>
+      <input type="text" value="Finanziamento" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
       <div class="form-grid">
         <div class="col-2">
           <label>Paragrafo finanziamento</label>
           <textarea rows="3">Percorsi formativi promossi dalla Regione Friuli Venezia Giulia grazie ai nuovi finanziamenti provenienti dal Fondo Sociale Europeo Plus FSE+ 2021/2027 e dal fondo del Piano Nazionale di Ripresa e Resilienza (PNRR), finanziato dall'Unione Europea – NextGenerationEU, nell'ambito del Programma Garanzia Occupabilità dei Lavoratori (GOL).</textarea>
-          <small class="helper"><span class="pf-tag">data-pf-prose="funding_text"</span></small>
         </div>
         <div class="col-2">
-          <label>Striscia loghi enti finanziatori *</label>
-          <div class="logo-strip">
-            <div class="logo-tile">Coesione Italia<br/>21-27</div>
-            <div class="logo-tile">UE<br/>NextGenerationEU</div>
-            <div class="logo-tile">MEF</div>
-            <div class="logo-tile">Regione FVG</div>
-            <div class="logo-tile">GOL</div>
-            <div class="logo-tile logo-tile__add">+ Aggiungi</div>
+          <label>Striscia loghi enti finanziatori * <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0;">(immagini caricabili)</span></label>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+            <div style="width:150px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; background:var(--bg);">
+              <div style="height:46px; background:white; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:11px; text-align:center; padding:4px; margin-bottom:8px;">coesione-italia.png</div>
+              <input type="text" value="Coesione Italia 2021-2027" placeholder="Testo alternativo" style="width:100%; font-size:12px; padding:4px 6px; margin-bottom:6px;" />
+              <div style="display:flex; gap:6px;"><button type="button" style="font-size:12px; padding:4px 8px;">Cambia da Media</button><button type="button" class="ghost" style="font-size:12px; padding:4px 8px; color:var(--danger);">×</button></div>
+            </div>
+            <div style="width:150px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; background:var(--bg);">
+              <div style="height:46px; background:white; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:11px; text-align:center; padding:4px; margin-bottom:8px;">ue-nextgeneu.png</div>
+              <input type="text" value="Unione Europea – NextGenerationEU" placeholder="Testo alternativo" style="width:100%; font-size:12px; padding:4px 6px; margin-bottom:6px;" />
+              <div style="display:flex; gap:6px;"><button type="button" style="font-size:12px; padding:4px 8px;">Cambia da Media</button><button type="button" class="ghost" style="font-size:12px; padding:4px 8px; color:var(--danger);">×</button></div>
+            </div>
+            <div style="width:150px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; background:var(--bg);">
+              <div style="height:46px; background:white; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:11px; text-align:center; padding:4px; margin-bottom:8px;">italia-domani.png</div>
+              <input type="text" value="Italia Domani – PNRR" placeholder="Testo alternativo" style="width:100%; font-size:12px; padding:4px 6px; margin-bottom:6px;" />
+              <div style="display:flex; gap:6px;"><button type="button" style="font-size:12px; padding:4px 8px;">Cambia da Media</button><button type="button" class="ghost" style="font-size:12px; padding:4px 8px; color:var(--danger);">×</button></div>
+            </div>
+            <div style="width:150px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; background:var(--bg);">
+              <div style="height:46px; background:white; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:11px; text-align:center; padding:4px; margin-bottom:8px;">regione-fvg.png</div>
+              <input type="text" value="Regione Friuli Venezia Giulia" placeholder="Testo alternativo" style="width:100%; font-size:12px; padding:4px 6px; margin-bottom:6px;" />
+              <div style="display:flex; gap:6px;"><button type="button" style="font-size:12px; padding:4px 8px;">Cambia da Media</button><button type="button" class="ghost" style="font-size:12px; padding:4px 8px; color:var(--danger);">×</button></div>
+            </div>
+            <div style="width:150px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; background:var(--bg);">
+              <div style="height:46px; background:white; border:1px dashed var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:11px; text-align:center; padding:4px; margin-bottom:8px;">gol.png</div>
+              <input type="text" value="Programma GOL" placeholder="Testo alternativo" style="width:100%; font-size:12px; padding:4px 6px; margin-bottom:6px;" />
+              <div style="display:flex; gap:6px;"><button type="button" style="font-size:12px; padding:4px 8px;">Cambia da Media</button><button type="button" class="ghost" style="font-size:12px; padding:4px 8px; color:var(--danger);">×</button></div>
+            </div>
+            <button type="button" style="width:150px; min-height:110px; border:1px dashed var(--line); border-radius:var(--radius-sm); background:var(--bg); color:var(--green); font-weight:600; cursor:pointer;">+ Aggiungi logo</button>
           </div>
-          <small class="helper">Obbligatori per legge (Manuale Comunicazione PNRR). Trascina per riordinare. <span class="pf-tag">data-pf-list="funding_logos"</span></small>
+          <small class="helper">Ogni logo è un'<b>immagine</b> caricata dalla Media library (PNG/SVG) con il suo testo alternativo. Obbligatori per legge (Manuale Comunicazione PNRR). Trascina per riordinare.</small>
         </div>
       </div>
     </div>
 
     <!-- ============== 7. OPERAZIONE COFINANZIATA ============== -->
     <div class="card">
-      <h2>"Operazione cofinanziata" <span class="h2-sub">Testo legale obbligatorio + 2 strisce loghi sotto</span></h2>
+      <h2>H2 · «Operazione cofinanziata»</h2>
+      <input type="text" value="Operazione cofinanziata" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
       <div class="form-grid">
         <div class="col-2">
           <label>Acronimi (introduzione)</label>
@@ -561,7 +540,7 @@ GOL, sta per "Garanzia di Occupabilità dei Lavoratori" – finanziato dal PNRR 
               </ul>
             </div>
           </div>
-          <small class="helper">Testo legale richiesto dalle disposizioni PNRR/FSE. <span class="pf-tag">data-pf-prose="legal_funding"</span></small>
+          <small class="helper">Testo legale richiesto dalle disposizioni PNRR/FSE.</small>
         </div>
       </div>
     </div>

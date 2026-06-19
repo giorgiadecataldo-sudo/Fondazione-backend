@@ -14,9 +14,9 @@
        della sidebar admin di Fondazione (3 voci-macro per i corsi al posto
        della voce unica "Catalogo" del template) e l'UX della lista corsi. */
     :root {
-      --green: #0d6332;
-      --green-bright: #47ae33;
-      --green-tint: #e9f3eb;
+      --green: #bd1d2e;
+      --green-bright: #e2434f;
+      --green-tint: #fbe9eb;
       --ink: #111;
       --muted: #6b6b6b;
       --line: #e5e5e5;
@@ -38,13 +38,13 @@
     a:hover { text-decoration: underline; }
     button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
     button.primary { background: var(--green); color: white; border-color: var(--green); }
-    button.primary:hover { background: #094a25; }
+    button.primary:hover { background: #951725; }
     input[type=text], select { font-family: var(--font); font-size: 14px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: white; color: var(--ink); }
     input:focus, select:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
     label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
 
     .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
     .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
     .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
     .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
@@ -99,29 +99,23 @@
     <nav class="sidebar__nav">
 
       <div class="sidebar__section">Contenuto</div>
-      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-media.html">🖼️ Media</a>
       <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
       <a class="sidebar__link" href="#">📰 Blog</a>
 
       <hr class="sidebar__sep" />
 
-      <div class="sidebar__section">Corsi · Persone</div>
+      <div class="sidebar__section">Corsi</div>
       <a class="sidebar__link active" href="mockup.html">🎓 Scuola professionale</a>
-      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
       <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
-      <div class="sidebar__section">Servizi · Aziende</div>
-      <a class="sidebar__link" href="mockup-imprese.html">🏭 Imprese</a>
-      <hr class="sidebar__sep" />
-      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
-
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
       <hr class="sidebar__sep" />
 
       <div class="sidebar__section">Moduli sito</div>
-      <a class="sidebar__link" href="#">🧭 Menù sito</a>
-      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
       <a class="sidebar__link" href="#">❓ FAQ</a>
       <a class="sidebar__link" href="#">📢 Banner</a>
-      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <a class="sidebar__link" href="mockup-form-contatto.html">📝 Form di contatto</a>
 
       <hr class="sidebar__sep" />
 
@@ -133,12 +127,13 @@
 
       <div class="sidebar__section">Richieste</div>
       <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
 
       <hr class="sidebar__sep" />
 
       <div class="sidebar__section">Sistema</div>
       <a class="sidebar__link" href="#">🗺️ Sitemap</a>
-      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
       <a class="sidebar__link" href="#">👥 Utenti</a>
     </nav>
   </aside>
@@ -271,7 +266,7 @@
       <p class="muted" style="font-size: 13px;">
         ✦ Click su <b>"+ Nuovo corso"</b> in alto a destra apre il form pre-impostato con <code style="background: var(--surface); padding: 2px 6px; border-radius: 4px;">macro = Scuola professionale</code> (bloccata).
         L'utente sceglie solo l'area tematica e compila i campi (titolo, intro, "cosa imparerai", "opportunità lavorative", piano di studi, durata, FAQ, brochure PDF, immagini hero).
-        Idem cliccando <b>"👤 Formazione adulti"</b> o <b>"💼 Formazione per il lavoro"</b> nella sidebar: stessa lista, filtrata sulla loro macro.
+        Idem cliccando <b>"💼 Formazione per il lavoro"</b> o <b>"🏭 Formazione per le imprese"</b> nella sidebar: stessa lista, filtrata sulla loro sezione.
       </p>
     </div>
 

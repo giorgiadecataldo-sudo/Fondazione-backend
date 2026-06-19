@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modifica servizio impresa · Fondazione OSF Admin (anteprima)</title>
+  <title>Modifica corso · Formazione per le imprese · Fondazione OSF Admin (anteprima)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --green: #0d6332; --green-bright: #47ae33; --green-tint: #e9f3eb;
+      --green: #bd1d2e; --green-bright: #e2434f; --green-tint: #fbe9eb;
       --ink: #111; --muted: #6b6b6b;
       --line: #e5e5e5; --line-soft: #efefef;
       --surface: #f5f5f0; --bg: #fafaf7;
@@ -25,7 +25,7 @@
     a:hover { text-decoration: underline; }
     button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
     button.primary { background: var(--green); color: white; border-color: var(--green); }
-    button.primary:hover { background: #094a25; }
+    button.primary:hover { background: #951725; }
     button.ghost { background: transparent; }
     input[type=text], input[type=number], input[type=email], select, textarea {
       font-family: var(--font); font-size: 14px; width: 100%;
@@ -37,7 +37,7 @@
     label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-weight: 600; }
     small.helper { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; display: block; margin-top: 4px; }
     .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
     .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
     .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
     .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
@@ -107,6 +107,17 @@
       font-size: 11px; margin-left: 6px;
     }
 
+    /* Accordion "tendine" corsi — grafica unificata (riusata in tutti i mockup). */
+    .acc__item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; margin-bottom: 10px; overflow: hidden; }
+    .acc__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; }
+    .acc__item.is-open > .acc__head { background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+    .acc__caret { color: var(--muted); font-size: 12px; width: 12px; flex-shrink: 0; }
+    .acc__title { font-weight: 600; flex: 1; }
+    .acc__meta { color: var(--muted); font-size: 12px; }
+    .acc__tools { display: flex; gap: 6px; align-items: center; }
+    .acc__tools button { padding: 2px 8px; font-size: 12px; }
+    .acc__body { padding: 16px; }
+
     .person-card {
       display: flex; gap: 12px; align-items: center;
       padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white;
@@ -121,13 +132,15 @@
 
     .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
     .mockup-banner code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .hlvl { display: inline-block; background: var(--green-tint); color: var(--green); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 100px; letter-spacing: .03em; vertical-align: middle; }
+    .h-input { font-family: var(--font-display); font-size: 18px; font-weight: 700; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 4px 8px; max-width: 460px; color: var(--ink); }
   </style>
 </head>
 <body>
 
 <div class="mockup-banner">
-  ⚠️ Anteprima statica — form <b>Modifica servizio impresa</b>. Schema diverso da un corso: campi <b>settore destinatari</b>,
-  <b>dimensione azienda</b>, <b>fondo interprofessionale</b>, <b>finanziamento</b>, <b>referente</b>.
+  ⚠️ Anteprima statica — form <b>Modifica corso · Formazione per le imprese</b>. Campi-base del corso +
+  <b>«Campi dell'area»</b> caricati dall'impostazione della sotto-sezione (qui: Formazione obbligatoria).
 </div>
 
 <div class="shell">
@@ -138,25 +151,20 @@
     </div>
     <nav class="sidebar__nav">
       <div class="sidebar__section">Contenuto</div>
-      <a class="sidebar__link" href="#">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-media.html">🖼️ Media</a>
       <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
       <a class="sidebar__link" href="#">📰 Blog</a>
       <hr class="sidebar__sep" />
-      <div class="sidebar__section">Corsi · Persone</div>
+      <div class="sidebar__section">Corsi</div>
       <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
-      <a class="sidebar__link" href="mockup-formazione-adulti.html">👤 Formazione adulti</a>
       <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
-      <div class="sidebar__section">Servizi · Aziende</div>
-      <a class="sidebar__link active" href="mockup-imprese.html">🏭 Imprese</a>
-      <hr class="sidebar__sep" />
-      <a class="sidebar__link" href="mockup-aree-tematiche.html">🏷️ Aree tematiche</a>
+      <a class="sidebar__link active" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Moduli sito</div>
-      <a class="sidebar__link" href="#">🧭 Menù sito</a>
-      <a class="sidebar__link" href="#">🦶 Footer</a>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
       <a class="sidebar__link" href="#">❓ FAQ</a>
       <a class="sidebar__link" href="#">📢 Banner</a>
-      <a class="sidebar__link" href="#">📝 Form di contatto</a>
+      <a class="sidebar__link" href="mockup-form-contatto.html">📝 Form di contatto</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Legale</div>
       <a class="sidebar__link" href="#">📜 Policy</a>
@@ -164,309 +172,180 @@
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Richieste</div>
       <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
       <hr class="sidebar__sep" />
       <div class="sidebar__section">Sistema</div>
       <a class="sidebar__link" href="#">🗺️ Sitemap</a>
-      <a class="sidebar__link" href="#">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
       <a class="sidebar__link" href="#">👥 Utenti</a>
     </nav>
   </aside>
 
   <main class="main">
-
     <div class="breadcrumbs">
-      <a href="mockup-imprese.html">🏭 Imprese</a>
+      <a href="mockup-imprese.html">🏭 Formazione per le imprese</a>
       <span> · </span>
-      <span>Modifica servizio</span>
+      <span id="bc-group">Formazione obbligatoria</span>
+      <span> · </span>
+      <span>Modifica corso</span>
     </div>
 
     <div class="page-head">
       <div>
-        <h1>Formazione finanziata Fondimpresa · Industria 4.0</h1>
+        <h1 id="pg-title">Sicurezza</h1>
         <p class="sub">
-          <span class="pill pill--locked">Entità: Servizio impresa</span>
-          <span class="pill pill--blue" style="margin-left: 8px;">📘 Fondimpresa</span>
-          <span class="muted" style="margin-left: 8px;">· URL pubblico: /imprese/fondimpresa-industria-40/</span>
+          <span class="pill pill--locked">Sotto-sezione: <span id="pg-group">Formazione obbligatoria</span></span>
+          <span class="muted" style="margin-left: 8px;">· URL: <span id="pg-url"></span></span>
         </p>
       </div>
       <div class="row">
-        <a href="https://fondazioneosf.it/imprese/fondimpresa-industria-40/" target="_blank" rel="noopener">↗ Vedi sul sito</a>
         <button class="ghost">Annulla</button>
         <button class="primary">Salva modifiche</button>
       </div>
     </div>
 
-    <!-- ============== 1. ANAGRAFICA ============== -->
     <div class="card">
       <h2>Anagrafica</h2>
       <div class="form-grid">
-        <div class="col-2">
-          <label>Titolo del servizio *</label>
-          <input type="text" value="Formazione finanziata Fondimpresa · Industria 4.0" />
-          <small class="helper"><span class="pf-tag">data-pf-prose="title"</span></small>
-        </div>
-        <div>
-          <label>Slug URL *</label>
-          <input type="text" value="fondimpresa-industria-40" />
-          <small class="helper">URL pubblico: /imprese/{c.slug}/</small>
-        </div>
-        <div>
-          <label>Codice interno</label>
-          <input type="text" value="FI-IND40" />
-        </div>
-        <div>
-          <label>Tipologia servizio *</label>
-          <select>
-            <option>Corso a catalogo</option>
-            <option selected>Corso su misura</option>
-            <option>Apprendistato di II livello</option>
-            <option>Tirocinio formativo</option>
-            <option>Consulenza occupazionale</option>
-          </select>
-        </div>
-        <div>
-          <label>Stato</label>
-          <select>
-            <option>Bozza</option>
-            <option>Programmato</option>
-            <option selected>Pubblicato</option>
-          </select>
-        </div>
-        <div class="col-2 row" style="gap: 24px;">
-          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
-            <input type="checkbox" checked style="width: auto;" />
-            Visibile sul sito (published)
-          </label>
-          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
-            <input type="checkbox" checked style="width: auto;" />
-            In evidenza nella pagina indice imprese
-          </label>
-        </div>
+        <div class="col-2"><label>Titolo del corso *</label><input type="text" id="an-title" /></div>
+        <div><label>Slug URL *</label><input type="text" id="an-slug" /></div>
+        <div><label>Sotto-sezione *</label><input type="text" id="an-sub" readonly /></div>
+        <div><label>Stato</label><select><option>Bozza</option><option selected>Pubblicato</option></select></div>
       </div>
     </div>
 
-    <!-- ============== 2. DESTINATARI ============== -->
     <div class="card">
-      <h2>Destinatari <span class="h2-sub">Filtri specifici per servizi alle aziende · NON esistono nei corsi-persone</span></h2>
+      <h2>Introduzione</h2>
       <div class="form-grid">
-        <div class="col-2">
-          <label>Settori di destinazione *</label>
-          <div class="chip-group">
-            <span class="chip active">Metalmeccanico</span>
-            <span class="chip">Alimentare</span>
-            <span class="chip">Servizi / terziario</span>
-            <span class="chip">Edilizia</span>
-            <span class="chip">Sanità / socio-sanitario</span>
-            <span class="chip">Commercio</span>
-            <span class="chip active">Manifatturiero (altro)</span>
-            <span class="chip">+ Aggiungi settore</span>
-          </div>
-          <small class="helper">Multi-selezione. Mostrato sul sito come <span class="pf-tag">data-pf-list="sectors"</span>. Tassonomia condivisa: gestione in 🏷️ Aree tematiche.</small>
-        </div>
-        <div>
-          <label>Dimensione azienda *</label>
-          <div class="chip-group">
-            <span class="chip">Micro (1-9)</span>
-            <span class="chip active">Piccola (10-49)</span>
-            <span class="chip active">Media (50-249)</span>
-            <span class="chip">Grande (250+)</span>
-          </div>
-          <small class="helper">Multi-selezione. Filtra il servizio nelle ricerche aziendali sul sito.</small>
-        </div>
-        <div>
-          <label>N° minimo partecipanti</label>
-          <input type="number" value="8" />
-          <small class="helper">Soglia per attivare l'erogazione del corso (vincolo finanziamento).</small>
-        </div>
+        <div class="col-2"><label>Paragrafo introduttivo *</label><textarea rows="3" id="intro-text"></textarea></div>
       </div>
     </div>
 
-    <!-- ============== 3. FINANZIAMENTO ============== -->
+    <div class="card" style="border-left: 3px solid var(--green);">
+      <h2>H2 · «Corsi della pagina»</h2>
+      <input type="text" value="Corsi della pagina" aria-label="Titolo della fascia (H2)" style="max-width: 460px; margin: 0 0 12px;" />
+      <div id="page-field" style="margin-top: 12px;"></div>
+      <p class="muted" style="font-size: 13px; margin: 12px 0 16px;">Ogni corso è una tendina coi campi di <b id="corsi-area">questa area</b>. Aggiungi, riordina, elimina.</p>
+      <div id="corsi-list"></div>
+      <button style="margin-top: 4px;">+ Aggiungi corso</button>
+    </div>
+
     <div class="card">
-      <h2>Finanziamento <span class="h2-sub">Fondo interprofessionale e modalità copertura costi</span></h2>
-      <div class="form-grid">
-        <div>
-          <label>Fondo interprofessionale</label>
-          <select>
-            <option>Nessuno (a pagamento)</option>
-            <option selected>Fondimpresa</option>
-            <option>Fondoprofessioni</option>
-            <option>For.te.</option>
-            <option>Fondartigianato</option>
-            <option>Fondirigenti</option>
-            <option>Altro fondo (specifica)</option>
-          </select>
-          <small class="helper">Il fondo a cui l'azienda è iscritta determina la copertura. Mostrato come badge nella scheda pubblica.</small>
-        </div>
-        <div>
-          <label>Tipologia finanziamento *</label>
-          <select>
-            <option selected>100% finanziato (azienda 0€)</option>
-            <option>Co-finanziato (azienda paga parte)</option>
-            <option>Voucher regionale</option>
-            <option>A pagamento</option>
-            <option>A preventivo (consulenze)</option>
-          </select>
-        </div>
-        <div>
-          <label>Quota azienda (€ a partecipante)</label>
-          <input type="number" value="0" />
-          <small class="helper">0 se è 100% finanziato; valore se co-finanziato.</small>
-        </div>
-        <div>
-          <label>Riferimento bando / avviso</label>
-          <input type="text" value="Avviso 1/2026 Fondimpresa · Conto Formazione" />
-          <small class="helper">Estratto del bando da mostrare in dettaglio pagina.</small>
-        </div>
-        <div class="col-2">
-          <label>Scadenza adesione</label>
-          <input type="text" value="31/12/2026" placeholder="DD/MM/AAAA" />
-          <small class="helper">Mostrato come countdown nella scheda pubblica se entro 90 giorni.</small>
-        </div>
+      <h2>Referente — Per informazioni <span class="h2-sub">Sezione in fondo alla pagina pubblica</span></h2>
+      <div style="display: flex; gap: 4px; margin-bottom: 12px;">
+        <button type="button" class="primary">Dalla rubrica</button>
+        <button type="button" class="ghost">Inserisci a mano</button>
       </div>
+      <label>Referente (dalla rubrica)</label>
+      <select id="ref-select" style="max-width: 380px;"></select>
+      <div id="ref-card" style="margin-top: 10px;"></div>
+      <p class="sub" style="margin-top: 8px;">La rubrica si gestisce in <b>⚙️ Impostazioni → Sedi &amp; Persone</b>; in alternativa «Inserisci a mano» (nome, ruolo, email, telefono, WhatsApp).</p>
     </div>
 
-    <!-- ============== 4. INTRODUZIONE / DESCRIZIONE ============== -->
-    <div class="card">
-      <h2>Descrizione del servizio</h2>
-      <div class="form-grid">
-        <div class="col-2">
-          <label>Immagine hero</label>
-          <div class="image-slot">
-            <div class="image-slot__thumb" style="background: linear-gradient(135deg, #1e40af, #1e3a8a);"></div>
-            <div class="image-slot__meta">
-              <b>fondimpresa-industria-40-hero.jpg</b>
-              <span>2400 × 1350 · 410 KB</span>
-            </div>
-            <button>Cambia da Media</button>
-            <button class="ghost">Rimuovi</button>
-          </div>
-          <small class="helper"><span class="pf-tag">data-pf-img-src="hero_image"</span></small>
-        </div>
-        <div class="col-2">
-          <label>Sommario *</label>
-          <textarea rows="3">Percorso di formazione completamente finanziato per aziende metalmeccaniche del Friuli Venezia Giulia che vogliono aggiornare il personale sulle tecnologie 4.0 (IoT industriale, manutenzione predittiva, robotica collaborativa). Voucher Fondimpresa, valido su Conto Formazione aziendale.</textarea>
-          <small class="helper">Lead della pagina, mostrato nella card di indice. <span class="pf-tag">data-pf-prose="summary"</span></small>
-        </div>
-        <div class="col-2">
-          <label>Descrizione estesa</label>
-          <div class="editor-mock">
-            <div class="editor-mock__toolbar">
-              <button class="editor-mock__btn"><b>B</b></button>
-              <button class="editor-mock__btn"><i>I</i></button>
-              <button class="editor-mock__btn">• Lista</button>
-              <button class="editor-mock__btn">🔗 Link</button>
-            </div>
-            <div class="editor-mock__body">
-              <p style="margin: 0 0 10px;">Il percorso è strutturato in 4 moduli (120 ore totali) che coprono progressivamente le competenze richieste dall'Industria 4.0:</p>
-              <ul style="margin: 0; padding-left: 20px;">
-                <li>Modulo 1 — Fondamenti IoT e sensoristica industriale (32 ore)</li>
-                <li>Modulo 2 — Manutenzione predittiva e analisi dati di produzione (32 ore)</li>
-                <li>Modulo 3 — Robotica collaborativa e cobot (28 ore)</li>
-                <li>Modulo 4 — Casi studio aziendali e project work (28 ore)</li>
-              </ul>
-            </div>
-          </div>
-          <small class="helper"><span class="pf-tag">data-pf-prose="long_description"</span></small>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============== 5. EROGAZIONE ============== -->
-    <div class="card">
-      <h2>Erogazione</h2>
-      <div class="form-grid">
-        <div>
-          <label>Durata totale</label>
-          <input type="text" value="120 ore" />
-        </div>
-        <div>
-          <label>Modalità *</label>
-          <select>
-            <option>In aula (Fondazione OSF)</option>
-            <option selected>In azienda (on-site)</option>
-            <option>Online (FAD sincrona)</option>
-            <option>Misto (aula + online)</option>
-            <option>Affiancamento (1-1)</option>
-          </select>
-        </div>
-        <div>
-          <label>Sede di erogazione</label>
-          <input type="text" value="Presso la sede del cliente · Provincia di Pordenone" />
-        </div>
-        <div>
-          <label>Lingue</label>
-          <input type="text" value="Italiano, Inglese (su richiesta)" />
-        </div>
-        <div class="col-2">
-          <label>Certificazione finale</label>
-          <input type="text" value="Attestato di partecipazione Fondazione OSF + certificato riconoscimento crediti formativi (CFP)." />
-        </div>
-      </div>
-    </div>
-
-    <!-- ============== 6. REFERENTE ============== -->
-    <div class="card">
-      <h2>Referente per l'azienda <span class="h2-sub">Mostrato nel CTA "Richiedi info" della scheda pubblica</span></h2>
-      <div class="person-card" style="margin-bottom: 12px;">
-        <div class="person-card__avatar">MR</div>
-        <div class="person-card__body">
-          <b>Maria Rossi</b>
-          <span>Responsabile Servizi alle imprese · maria.rossi@fondazioneosf.it · +39 0434 123456</span>
-        </div>
-        <button>Cambia referente</button>
-      </div>
-      <small class="helper">Lista referenti gestita in ⚙️ Impostazioni → Sedi e persone. Selezione obbligatoria per pubblicare il servizio.</small>
-    </div>
-
-    <!-- ============== 7. CTA / FORM ============== -->
-    <div class="card">
-      <h2>Form di contatto</h2>
-      <div class="form-grid">
-        <div>
-          <label>Slot form di contatto</label>
-          <select>
-            <option selected>Richiesta info impresa (default)</option>
-            <option>Richiesta preventivo</option>
-            <option>Adesione bando</option>
-          </select>
-          <small class="helper">I form e i destinatari email si gestiscono in 📝 Form di contatto.</small>
-        </div>
-        <div>
-          <label>Etichetta bottone CTA</label>
-          <input type="text" value="Richiedi informazioni per la mia azienda" />
-        </div>
-        <div class="col-2">
-          <label style="display: flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 14px; font-weight: 400;">
-            <input type="checkbox" checked style="width: auto;" />
-            Richiedi <b>Partita IVA</b> dell'azienda nel form (validazione formato)
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============== 8. SEO ============== -->
     <div class="card">
       <h2>SEO (avanzato) <span class="h2-sub">Override opzionali</span></h2>
       <div class="form-grid">
-        <div>
-          <label>Meta title</label>
-          <input type="text" value="Formazione finanziata Fondimpresa · Industria 4.0 — Fondazione OSF" />
-        </div>
-        <div>
-          <label>Meta description</label>
-          <input type="text" value="Corso 120h sull'Industria 4.0 (IoT, manutenzione predittiva, robotica collaborativa) per aziende metalmeccaniche. 100% finanziato via Fondimpresa." />
-        </div>
+        <div><label>Meta title</label><input type="text" id="seo-title" /></div>
+        <div><label>Meta description</label><input type="text" value="" /></div>
       </div>
     </div>
-
-    <div class="form-actions">
-      <button class="ghost">Annulla</button>
-      <button class="primary">Salva modifiche</button>
-    </div>
-
   </main>
 </div>
 
+
+<script>
+(function () {
+  var OBB = "Formazione obbligatoria", FIN = "Formazione finanziata", APP = "Apprendistato";
+  var base = "/formazione-per-le-imprese/";
+  var AREE = {
+    "sicurezza": { name:"Sicurezza", group:OBB, url:base+"formazione-obbligatoria/sicurezza/",
+      intro:"Formazione ai sensi del nuovo Accordo Stato-Regioni (ASR) del 17/04/2025 in materia di salute e sicurezza di cui al D.Lgs. 81/2008. Il corso di Formazione Generale dei Lavoratori va seguito una sola volta nella vita lavorativa e va associato alla Formazione Specifica a rischio Basso, Medio o Alto, che richiede un aggiornamento ogni 5 anni. La formazione dei Preposti richiede un aggiornamento ogni 2 anni.",
+      open:{title:"Sicurezza generale dei lavoratori", fields:[{l:"È un corso di aggiornamento",k:"select",o:["No","Sì"],v:"No"},{l:"Solo in presenza (no e-learning)",k:"select",o:["No","Sì"],v:"No"},{l:"Validità attestato",k:"select",o:["A vita","2 anni","3 anni","5 anni"],v:"A vita"},{l:"Durata",k:"text",v:"4 ore"},{l:"Quota",k:"text",v:"€ 70 (esente IVA)"},{l:"Date di avvio",k:"textarea",v:"26 marzo · 08.30–12.30"}]},
+      closed:[{title:"Sicurezza specifica — rischio Basso",meta:"5 anni · 4 ore · € 70"},{title:"Sicurezza specifica — rischio Medio",meta:"5 anni · 8 ore · € 120"},{title:"Sicurezza specifica — rischio Alto",meta:"5 anni · 12 ore · € 190"},{title:"Aggiornamento sicurezza lavoratori",meta:"5 anni · 6 ore · € 100"},{title:"Sicurezza per preposti",meta:"2 anni · 12 ore · € 190"},{title:"Aggiornamento sicurezza preposti",meta:"2 anni · 6 ore · € 100"},{title:"Formazione per datori di lavoro",meta:"5 anni · 16 ore · € 260"}] },
+    "antincendio": { name:"Antincendio", group:OBB, url:base+"formazione-obbligatoria/antincendio/",
+      intro:"Formazione per gli addetti designati al servizio antincendio come previsto dal D.Lgs. 81/2008 e dal D.M. 02/09/2021. I corsi hanno una validità di 5 anni e si tengono in presenza: è consigliato un abbigliamento comodo (pantaloni lunghi e scarpe antinfortunistiche).",
+      open:{title:"Addetto antincendio livello 1", fields:[{l:"Livello di rischio",k:"select",o:["Livello 1 (rischio basso)","Livello 2 (rischio medio)","Livello 3 (rischio alto)"],v:"Livello 1 (rischio basso)"},{l:"È un corso di aggiornamento",k:"select",o:["No","Sì"],v:"No"},{l:"Validità attestato",k:"select",o:["A vita","2 anni","3 anni","5 anni"],v:"5 anni"},{l:"Durata",k:"text",v:"4 ore"},{l:"Quota",k:"text",v:"€ 90 (esente IVA)"},{l:"Date di avvio",k:"textarea",v:"21 aprile · 14.00–18.00 · 9 giugno · 14.00–18.00"}]},
+      closed:[{title:"Aggiornamento addetto antincendio livello 1",meta:"5 anni · 2 ore · € 60"},{title:"Addetto antincendio livello 2",meta:"5 anni · 8 ore · € 160"},{title:"Aggiornamento addetto antincendio livello 2",meta:"5 anni · 5 ore · € 100"},{title:"Addetto antincendio livello 3",meta:"5 anni · 16 ore · € 280"},{title:"Aggiornamento addetto antincendio livello 3",meta:"5 anni · 8 ore · € 160"}] },
+    "primo-soccorso": { name:"Primo soccorso", group:OBB, url:base+"formazione-obbligatoria/primo-soccorso/",
+      intro:"Formazione per gli addetti designati al servizio di primo soccorso delle aziende dei gruppi A, B e C come previsto dal D.Lgs. 81/2008 e dal D.M. 388/2003. Validità di 3 anni.",
+      open:{title:"Addetti primo soccorso — aziende a basso e medio rischio (gruppo B/C)", fields:[{l:"Gruppo aziendale",k:"select",o:["Gruppo A (rischio alto)","Gruppi B-C (rischio medio/basso)"],v:"Gruppi B-C (rischio medio/basso)"},{l:"È un corso di aggiornamento",k:"select",o:["No","Sì"],v:"No"},{l:"Validità attestato",k:"select",o:["A vita","2 anni","3 anni","5 anni"],v:"3 anni"},{l:"Durata",k:"text",v:"12 ore"},{l:"Quota",k:"text",v:"€ 210 (esente IVA)"},{l:"Date di avvio",k:"textarea",v:""}]},
+      closed:[{title:"Aggiornamento primo soccorso — gruppo B/C",meta:"3 anni · 4 ore · € 85"},{title:"Addetti primo soccorso — aziende ad alto rischio (gruppo A)",meta:"3 anni · 16 ore · € 250"},{title:"Aggiornamento primo soccorso — gruppo A",meta:"3 anni · 6 ore · € 110"}] },
+    "attrezzature": { name:"Attrezzature", group:OBB, url:base+"formazione-obbligatoria/attrezzature/",
+      intro:"Formazione teorico-pratica ai sensi del nuovo Accordo Stato-Regioni (ASR) del 17/04/2025 in materia di salute e sicurezza di cui al D.Lgs. 81/2008. I corsi hanno validità di 5 anni e si tengono in presenza. Il completamento dell'aggiornamento, anche se effettuato in ritardo ma entro i 10 anni, consente di tornare a esercitare la funzione.",
+      open:{title:"Carrelli elevatori semoventi con conducente a bordo", fields:[{l:"Tipo corso",k:"select",o:["Corso completo","Aggiornamento"],v:"Corso completo"},{l:"Prerequisito",k:"text",v:"patente di guida B"},{l:"DPI richiesti",k:"text",v:"calzature di sicurezza antinfortunistiche"},{l:"Validità attestato",k:"select",o:["A vita","2 anni","3 anni","5 anni"],v:"5 anni"},{l:"Durata",k:"text",v:"12 ore"},{l:"Quota",k:"text",v:"€ 190 (esente IVA)"},{l:"Teoria (calendario)",k:"text",v:"1° giorno 08.30–12.30 / 13.30–17.30"},{l:"Pratica (calendario)",k:"text",v:"2°/3° giorno (da concordare)"},{l:"Date di avvio",k:"textarea",v:"27 aprile e 28/29 · 25 maggio e 26/27 · 29 giugno e 30/1 luglio"}]},
+      closed:[{title:"Carrelli elevatori — aggiornamento",meta:"5 anni · 4 ore · € 145"},{title:"Piattaforme di lavoro mobili elevabili (PLE) — completo",meta:"5 anni · 10 ore · € 300"},{title:"Piattaforme di lavoro mobili elevabili (PLE) — aggiornamento",meta:"5 anni · 4 ore · € 145"},{title:"Carroponte — completo",meta:"5 anni · 10 ore · € 245"},{title:"Carroponte — aggiornamento",meta:"5 anni · 4 ore · € 145"},{title:"Gru per autocarro",meta:"5 anni · 10 ore · € 245"},{title:"Lavori in quota e DPI anticaduta (3ª categoria) — completo",meta:"5 anni · 8 ore · € 180"},{title:"Lavori in quota e DPI anticaduta (3ª categoria) — aggiornamento",meta:"5 anni · 4 ore · € 145"},{title:"Corretto utilizzo della motosega e DPI",meta:"5 anni · 14 ore · € 250"}] },
+    "haccp": { name:"HACCP", group:OBB, url:base+"formazione-obbligatoria/haccp/",
+      intro:"Formazione prevista dal Regolamento CE n. 852/2004 e dal D.Lgs. 193/2007 per i lavoratori del settore alimentare. HACCP è l'acronimo di Hazard Analysis and Critical Control Points (Analisi dei rischi e punti critici di controllo).",
+      open:{title:"Responsabile dell'elaborazione e gestione della procedura di autocontrollo", fields:[{l:"Ruolo",k:"select",o:["Responsabile dell'autocontrollo","Addetto alla manipolazione alimenti"],v:"Responsabile dell'autocontrollo"},{l:"Durata",k:"text",v:"6 ore"},{l:"Quota",k:"text",v:"€ 130 (esente IVA)"},{l:"Aggiornamento consigliato",k:"text",v:"Raccomandato ogni 5 anni"},{l:"Avvio",k:"text",v:"Su richiesta"}]},
+      closed:[{title:"Addetto alla manipolazione degli alimenti",meta:"Addetto · 3 ore · € 60 · agg. ogni 2 anni"}] },
+    "sicurezza-rsi-welfare": { name:"Sicurezza, RSI e Welfare", group:FIN, url:base+"formazione-finanziata/sicurezza-rsi-welfare/",
+      intro:"Corsi a supporto delle imprese regionali per fornire conoscenze e metodologie utili a promuovere e sviluppare in azienda la cultura, i principi e le buone pratiche sulle tematiche della Responsabilità Sociale d'Impresa (RSI), del Welfare e della Salute e Sicurezza sul luogo di lavoro. Il presente catalogo è finanziato dal Programma Regionale FSE+ 2021/2027.",
+      open:{title:"RLS — Comportamento attivo sicurezza", fields:[{l:"Descrizione",k:"textarea",v:"Percezione e comportamento attivo nella prevenzione dei rischi."},{l:"Ore",k:"text",v:"8 ore"},{l:"Modalità",k:"select",o:["Seminario (2–4 ore)","Formazione individuale (1–3 persone)"],v:"Formazione individuale (1–3 persone)"}]},
+      closed:[{title:"Tutor aziendale",meta:"8 ore"},{title:"Tutor formativo",meta:"8 ore"},{title:"Dare valore alla sicurezza",meta:"16 ore"},{title:"Strumenti per migliorare la sicurezza",meta:"16 ore"},{title:"Approcci innovativi",meta:"16 ore"},{title:"Diversity management",meta:"16 ore"},{title:"Modelli organizzativi",meta:"16 ore"},{title:"Filiera clienti",meta:"16 ore"}] },
+    "competenze-digitali": { name:"Competenze digitali", group:FIN, url:base+"formazione-finanziata/transizione-industriale/competenze-digitali/",
+      intro:"Corsi dedicati a imprese e professionisti per comunicare al meglio la propria azienda e contribuire alla transizione digitale delle attività economiche, sfruttando le moderne tecnologie per la gestione dei dati, valorizzando l'identità aziendale e garantendo la sicurezza online.",
+      open:{title:"Applicazioni e piattaforme digitali per realtà aumentata, virtuale e metaverso — base o intermedio", fields:[{l:"Ore — corso collettivo",k:"text",v:"40 ore"},{l:"Ore — formazione individuale",k:"text",v:"32 ore"}]},
+      closed:[{title:"Blockchain: principi, piattaforme e applicazioni innovative",meta:"collettivo 32 · individuale 24"},{title:"Business intelligence management — base o intermedio",meta:"collettivo 40 · individuale 28"},{title:"Cloud computing and IoT data management — base o intermedio",meta:"collettivo 32 · individuale 24"},{title:"Comunicare e collaborare digitalmente in cloud — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"CRM digitale per la gestione del cliente",meta:"collettivo 40 · individuale 28"},{title:"Cybersecurity e privacy — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Database management — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Digital marketing e social media per la comunicazione e promozione",meta:"collettivo 40 · individuale 32"},{title:"Gestire informazioni e dati digitalmente in cloud",meta:"collettivo 32 · individuale 24"},{title:"Networking, protocolli di reti e cloud computing — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Organizzazione archivi documentali digitali",meta:"collettivo 32 · individuale 24"},{title:"Server operating systems e cloud computing — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Website management: sviluppo e gestione sito web",meta:"collettivo 40 · individuale 28"},{title:"BIM e modellazione digitale — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Design digitale aziendale: creare grafiche, presentazioni e materiali web",meta:"collettivo 32 · individuale 24"},{title:"Email marketing: creare, gestire e monitorare campagne efficaci",meta:"collettivo 32 · individuale 28"},{title:"Fotografia digitale: acquisizione, editing e ottimizzazione immagini per web e comunicazione",meta:"collettivo 32 · individuale 24"},{title:"Predictive business intelligence: strumenti di analisi predittiva per le aziende",meta:"collettivo 32 · individuale 28"},{title:"Progettazione con CAD 2D — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"Progettazione e modellazione con CAD 3D — base e intermedio",meta:"collettivo 32 · individuale 24"},{title:"SEO per aziende: come migliorare il posizionamento web",meta:"collettivo 32 · individuale 28"}] },
+    "competenze-sostegno-cambiamento": { name:"Competenze di sostegno al cambiamento", group:FIN, url:base+"formazione-finanziata/transizione-industriale/competenze-sostegno-cambiamento/",
+      intro:"Corsi con un approccio tecnico per la crescita di imprese e professionisti: strumenti per lo sviluppo manageriale, con approfondimenti su normative, nuove tecnologie e sostenibilità ambientale e sociale.",
+      open:{title:"Agile project management e Scrum", fields:[{l:"Ore — corso collettivo",k:"text",v:"40 ore"},{l:"Ore — formazione individuale",k:"text",v:"20 ore"}]},
+      closed:[{title:"Animazione socio-ricreativa e inclusiva",meta:"collettivo 32 · individuale 24"},{title:"Business Model Canvas e strategia d'impresa",meta:"collettivo 40 · individuale 32"},{title:"Business Process Reengineering (BPR)",meta:"collettivo 32 · individuale 24"},{title:"Comunicazione e approcci assistenziali innovativi del paziente psichiatrico",meta:"collettivo 32 · individuale 24"},{title:"Copyright, digitale e intelligenza artificiale",meta:"collettivo 32 · individuale 20"},{title:"Customer Relationship Management: strumenti per fidelizzare il cliente",meta:"collettivo 32 · individuale 24"},{title:"Digitalizzazione dei processi in ambito office",meta:"collettivo 32 · individuale 20"},{title:"E-commerce management: sviluppo e gestione sistemi di vendita online",meta:"collettivo 32 · individuale 20"},{title:"Ecodesign per la sostenibilità dei prodotti",meta:"collettivo 32 · individuale 20"},{title:"Economia circolare: principi e applicazioni per la sostenibilità produttiva",meta:"collettivo 48 · individuale 24"},{title:"Employer branding: comunicare il proprio valore aziendale",meta:"collettivo 32 · individuale 20"},{title:"Futures thinking per orientare le decisioni strategiche aziendali",meta:"collettivo 32 · individuale 20"},{title:"Green economy: principi e applicazioni per produrre in modo sostenibile",meta:"collettivo 48 · individuale 24"},{title:"Intelligenza artificiale a supporto dei processi strategici",meta:"collettivo 40 · individuale 28"},{title:"Internazionalizzazione sicura: profili legali, governance e sicurezza del personale",meta:"collettivo 32 · individuale 24"},{title:"Lean management: principi, tecniche e applicazioni",meta:"collettivo 36 · individuale 24"},{title:"Lean-organization in ambito socio-assistenziale",meta:"collettivo 32 · individuale 24"},{title:"Leadership inclusiva e valorizzazione delle diversità in azienda",meta:"collettivo 32 · individuale 20"},{title:"Lingua straniera per l'internazionalizzazione — base, intermedio e avanzato",meta:"collettivo 36 · individuale 24"},{title:"Metodologie innovative per l'inserimento inclusivo in azienda",meta:"collettivo 32 · individuale 24"},{title:"Metodologie e tecniche per lavorare con gli animali nel sociale",meta:"collettivo 32 · individuale 24"},{title:"Progettazione educativa inclusiva",meta:"collettivo 32 · individuale 24"},{title:"Programmazione e controllo della qualità nei servizi socio-assistenziali",meta:"collettivo 32 · individuale 24"},{title:"Project management per progetti, commesse e attività complesse",meta:"collettivo 40 · individuale 28"},{title:"Risorse argento: lo sviluppo della silver economy",meta:"collettivo 32 · individuale 20"},{title:"Servitizzazione: principi e applicazioni per la business innovation",meta:"collettivo 32 · individuale 24"},{title:"Sistemi di certificazione ambientale per la sostenibilità e l'innovazione",meta:"collettivo 40 · individuale 24"},{title:"Società Benefit: principi, responsabilità e operatività",meta:"collettivo 32 · individuale 24"},{title:"Sustainability brand identity: principi e modalità di comunicazione",meta:"collettivo 32 · individuale 24"},{title:"Strategie e strumenti per l'internazionalizzazione",meta:"collettivo 32 · individuale 24"},{title:"Strategie per accedere a gare d'appalto internazionali e finanziamenti europei",meta:"collettivo 32 · individuale 24"},{title:"Strumenti innovativi di prevenzione e gestione del burn-out",meta:"collettivo 32 · individuale 24"},{title:"Strumenti innovativi per la misurazione delle performance aziendali",meta:"collettivo 32 · individuale 20"},{title:"Strumenti per la gestione del fine-vita per le professioni socio-assistenziali",meta:"collettivo 32 · individuale 24"},{title:"Strumenti per la transizione manageriale nelle imprese familiari",meta:"collettivo 32 · individuale 24"},{title:"Team working e problem solving per affrontare il cambiamento e la complessità",meta:"collettivo 40 · individuale 28"},{title:"Tecniche di facilitazione per gestire il cambiamento e la complessità",meta:"collettivo 32 · individuale 20"},{title:"Valutazione di impatto sociale",meta:"collettivo 32 · individuale 24"},{title:"Work life balance: nuovi modelli di welfare aziendale",meta:"collettivo 32 · individuale 24"},{title:"Comunicazione strategica per l'innovazione e la trasformazione del business",meta:"collettivo 32 · individuale 24"},{title:"Contabilità in ottica lean: budgeting, controllo economico e reporting",meta:"collettivo 32 · individuale 28"},{title:"Gestione economico-finanziaria per l'innovazione e la sostenibilità d'impresa",meta:"collettivo 32 · individuale 24"},{title:"Gestione risorse umane e sistemi retributivi: innovazione e controllo nei processi HR",meta:"collettivo 32 · individuale 24"},{title:"Intelligenza artificiale per il customer care: chatbot e assistenti virtuali",meta:"collettivo 32 · individuale 24"},{title:"Legal design e cultura del cambiamento: strumenti legali per imprese e professionisti",meta:"collettivo 32 · individuale 24"},{title:"L'idrogeno verde nella transizione energetica: prospettive e applicazioni",meta:"collettivo 32 · individuale 24"},{title:"Lingua, lavoro e cultura: strumenti per l'integrazione attiva in azienda",meta:"collettivo 32 · individuale 24"},{title:"PNL e neuroscienze per la crescita personale e professionale",meta:"collettivo 32 · individuale 28"},{title:"Qualità ambientale: sistema di gestione ISO 14001 integrato con ISO 9000",meta:"collettivo 32 · individuale 28"},{title:"Sicurezza inclusiva: evacuazione in emergenza di persone con ridotta mobilità",meta:"collettivo 32 · individuale 24"},{title:"Team coaching: migliorare motivazione, collaborazione e risultati aziendali",meta:"collettivo 32 · individuale 28"}] },
+    "competenze-transizione-industriale": { name:"Competenze per la transizione industriale", group:FIN, url:base+"formazione-finanziata/transizione-industriale/competenze-transizione-industriale/",
+      intro:"Corsi per conoscere le nuove tecnologie e la loro applicazione nell'industria e nei settori agricolo e terziario: nuovi approcci ai processi lavorativi grazie agli strumenti moderni impiegati nella produzione, ideazione e gestione dei prodotti, con uno sguardo attento alla sostenibilità e al modo corretto di raccontare la propria azienda sul web.",
+      open:{title:"Circolarità e sostenibilità nel settore agroalimentare", fields:[{l:"Settore / ambito",k:"select",o:["Agroalimentare","Comunità energetica","Digitalizzazione dei processi produttivi","Economia circolare","Efficienza energetica — casa","Efficienza energetica — industria","Fabbrica intelligente","Industria 4.0 e logistica","Tecnologie marittime","Turismo e cultura"],v:"Agroalimentare"},{l:"Ore — corso collettivo",k:"text",v:"32 ore"},{l:"Ore — formazione individuale",k:"text",v:"24 ore"}]},
+      closed:[{title:"Packaging e shelf life",meta:"Agroalimentare · collettivo 32 · individuale 20"},{title:"Le informazioni per il consumatore",meta:"Agroalimentare · collettivo 32 · individuale 20"},{title:"Comunità energetiche: innovazione e sostenibilità",meta:"Comunità energetica · collettivo 32 · individuale 20"},{title:"3D printing",meta:"Digitalizzazione dei processi produttivi · collettivo 48 · individuale 32"},{title:"Digital Twin per l'innovazione di prodotto e processo",meta:"Digitalizzazione dei processi produttivi · collettivo 32 · individuale 20"},{title:"Introduzione all'intelligenza artificiale, machine learning e data science",meta:"Digitalizzazione dei processi produttivi · collettivo 48 · individuale 32"},{title:"Introduzione alle tecniche CAD/CAM/CNC per lavorazioni di fresatura da 3 a 5 assi",meta:"Digitalizzazione dei processi produttivi · collettivo 48 · individuale 32"},{title:"IT/OT cyber security",meta:"Digitalizzazione dei processi produttivi · collettivo 32 · individuale 20"},{title:"L'approccio data-driven per le PMI: modelli e strumenti operativi",meta:"Digitalizzazione dei processi produttivi · collettivo 32 · individuale 24"},{title:"Machine learning per applicazioni manifatturiere",meta:"Digitalizzazione dei processi produttivi · collettivo 60 · individuale 40"},{title:"Sistemi di manutenzione 4.0",meta:"Digitalizzazione dei processi produttivi · collettivo 32 · individuale 20"},{title:"Supply chain sostenibile 4.0",meta:"Digitalizzazione dei processi produttivi · collettivo 32 · individuale 20"},{title:"Tecniche multisensore per il monitoraggio degli impianti produttivi",meta:"Digitalizzazione dei processi produttivi · collettivo 60 · individuale 40"},{title:"Life Cycle Assessment (LCA)",meta:"Economia circolare · collettivo 32 · individuale 20"},{title:"Smart waste management: principi e strumenti operativi",meta:"Economia circolare · collettivo 32 · individuale 24"},{title:"Innovazione ed efficienza energetica degli impianti",meta:"Efficienza energetica — casa · collettivo 32 · individuale 20"},{title:"Materiali innovativi per edifici energeticamente sostenibili",meta:"Efficienza energetica — casa · collettivo 32 · individuale 20"},{title:"Progettare con applicazioni BIM — base e intermedio",meta:"Efficienza energetica — casa · collettivo 32 · individuale 32"},{title:"Progettare edifici secondo protocolli di sostenibilità energetico-ambientale",meta:"Efficienza energetica — casa · collettivo 32 · individuale 24"},{title:"Recupero conservativo e riqualificazione energetica degli edifici",meta:"Efficienza energetica — casa · collettivo 32 · individuale 20"},{title:"Sistemi wireless e IoT per la casa sostenibile",meta:"Efficienza energetica — casa · collettivo 32 · individuale 32"},{title:"La gestione integrata dei fabbisogni energetici",meta:"Efficienza energetica — industria · collettivo 48 · individuale 24"},{title:"Configuratori di prodotto",meta:"Fabbrica intelligente · collettivo 32 · individuale 20"},{title:"Materiali innovativi e sostenibili per il legno arredo",meta:"Fabbrica intelligente · collettivo 32 · individuale 20"},{title:"PLC e interfaccia uomo-macchina",meta:"Fabbrica intelligente · collettivo 48 · individuale 24"},{title:"Progettare con simulatori virtuali",meta:"Fabbrica intelligente · collettivo 32 · individuale 20"},{title:"Welding in the cloud: la saldatura a prova di futuro",meta:"Fabbrica intelligente · collettivo 32 · individuale 24"},{title:"Lean management 4.0: digitalizzazione e automazione dei processi produttivi",meta:"Industria 4.0 e logistica · collettivo 48 · individuale 28"},{title:"Logistica interna e magazzino 4.0",meta:"Industria 4.0 e logistica · collettivo 48 · individuale 28"},{title:"Sistemi di visione e qualità",meta:"Industria 4.0 e logistica · collettivo 32 · individuale 20"},{title:"Strumenti per lo sviluppo di modelli di business sostenibili",meta:"Industria 4.0 e logistica · collettivo 32 · individuale 24"},{title:"Tecniche di assessment nei processi di innovazione",meta:"Industria 4.0 e logistica · collettivo 32 · individuale 20"},{title:"Conformità ambientale e normative IMO nell'allestimento navale e nautico",meta:"Tecnologie marittime · collettivo 32 · individuale 20"},{title:"Coordinamento e controllo delle attività di produzione navale",meta:"Tecnologie marittime · collettivo 32 · individuale 20"},{title:"Modellazione e rendering navale / nautico",meta:"Tecnologie marittime · collettivo 32 · individuale 20"},{title:"Digital marketing e storytelling per il turismo innovativo",meta:"Turismo e cultura · collettivo 32 · individuale 24"},{title:"Digitalizzazione dell'esperienza culturale",meta:"Turismo e cultura · collettivo 40 · individuale 40"},{title:"Internazionalizzazione dell'offerta turistica",meta:"Turismo e cultura · collettivo 48 · individuale 24"},{title:"La creatività per sviluppare il valore delle imprese culturali e creative",meta:"Turismo e cultura · collettivo 32 · individuale 24"},{title:"Strumenti per la gestione del marchio Ecolabel UE nelle imprese turistiche",meta:"Turismo e cultura · collettivo 32 · individuale 24"}] },
+    "apprendistato": { name:"Apprendistato", group:APP, url:base+"apprendistato/",
+      intro:"L'apprendistato professionalizzante è un contratto di lavoro a tempo indeterminato finalizzato alla formazione e all'occupazione dei giovani tra i 18 e i 29 anni compresi (o dai 17 anni se in possesso di una qualifica professionale). La Fondazione OSF è partner di \"Apprendisti.fvg\", l'associazione temporanea accreditata dalla Regione FVG per erogare questa formazione, e organizza corsi per apprendisti dal 2003.",
+      open:{title:"Modulo trasversale apprendistato TU — Sicurezza", fields:[{l:"Sezione",k:"select",o:["Trasversali","Lingue","Imprenditorialità","ICT"],v:"Trasversali"},{l:"Ore",k:"text",v:"40 ore"},{l:"Calendario lezioni",k:"textarea",v:"5 lezioni: 17, 24, 31 marzo e 7, 17 aprile 2026"}]},
+      closed:[{title:"Modulo trasversale apprendistato TU — Empowerment",meta:"Trasversali · 40 ore"},{title:"Inglese per la professione",meta:"Lingue · 40 ore"},{title:"Tedesco per la professione",meta:"Lingue · 40 ore"},{title:"Italiano — livello elementare",meta:"Lingue · 80 ore"},{title:"Italiano — livello intermedio-avanzato",meta:"Lingue · 40 ore"},{title:"Creazione d'impresa",meta:"Imprenditorialità · 40 ore"},{title:"Proattività nella comunicazione e nei gruppi di lavoro",meta:"Imprenditorialità · 40 ore"},{title:"Creatività nella soluzione dei problemi",meta:"Imprenditorialità · 40 ore"},{title:"Strumenti di diritto e cittadinanza",meta:"Imprenditorialità · 40 ore"},{title:"Strumenti finanziari di base",meta:"Imprenditorialità · 40 ore"},{title:"Comunicazione d'impresa",meta:"Imprenditorialità · 40 ore"},{title:"Sostenibilità sociale e ambientale e principi di economia circolare",meta:"Imprenditorialità · 40 ore"},{title:"Trattamento testi",meta:"ICT · 40 ore"},{title:"Fogli elettronici",meta:"ICT · 40 ore"},{title:"Alfabetizzazione digitale",meta:"ICT · 40 ore"},{title:"Applicazioni per la comunicazione",meta:"ICT · 40 ore"},{title:"Reti informatiche",meta:"ICT · 40 ore"},{title:"Realizzare disegni utilizzando software CAD 2D",meta:"ICT · 40 ore"},{title:"Realizzare disegni utilizzando software CAD 3D",meta:"ICT · 40 ore"},{title:"Alfabetizzazione informatica",meta:"ICT · 40 ore"},{title:"Strumenti web per la professione",meta:"ICT · 40 ore"}] }
+  };
+
+  function esc(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+  function field(f){
+    if (f.k === "select") return '<div><label>'+f.l+'</label><select>'+f.o.map(function(x){return '<option'+(x===f.v?" selected":"")+'>'+esc(x)+'</option>';}).join("")+'</select></div>';
+    if (f.k === "textarea") return '<div class="col-2"><label>'+f.l+'</label><textarea rows="2">'+esc(f.v)+'</textarea></div>';
+    return '<div><label>'+f.l+'</label><input type="text" value="'+esc(f.v)+'" /></div>';
+  }
+  function openT(c){
+    return '<div class="acc__item is-open"><div class="acc__head"><span class="acc__caret">▾</span><span class="acc__title">'+esc(c.title)+'</span>'
+      + '<span class="acc__tools"><button class="ghost">↑</button><button class="ghost">↓</button><button class="ghost" style="color: var(--danger);">×</button></span></div>'
+      + '<div class="acc__body"><div class="form-grid"><div class="col-2"><label>Titolo</label><input type="text" value="'+esc(c.title)+'" /></div>'
+      + c.fields.map(field).join("") + '</div></div></div>';
+  }
+  function closedT(c){
+    return '<div class="acc__item"><div class="acc__head"><span class="acc__caret">▸</span><span class="acc__title">'+esc(c.title)+'</span><span class="acc__meta">'+esc(c.meta)+'</span></div></div>';
+  }
+
+  var slug = (new URLSearchParams(location.search)).get("area") || "sicurezza";
+  var a = AREE[slug] || AREE["sicurezza"];
+  function set(id,v){ var e=document.getElementById(id); if(e){ if("value" in e) e.value=v; else e.textContent=v; } }
+  set("bc-group", a.group); set("pg-title", a.name); set("pg-group", a.group); set("pg-url", a.url);
+  set("an-title", a.name); set("an-slug", slug); set("an-sub", a.group);
+  set("intro-text", a.intro || ("Corsi rivolti alle aziende — " + a.name + "."));
+  document.getElementById("corsi-area").textContent = a.name;
+  set("seo-title", a.name + " — Fondazione OSF");
+  document.getElementById("page-field").innerHTML = a.page ? ('<label>'+a.page.label+'</label><input type="text" value="'+esc(a.page.value)+'" style="max-width: 460px;" />') : "";
+  var total = 1 + (a.closed||[]).length;
+  document.getElementById("corsi-area").textContent = a.name + " (" + total + " corsi)";
+  document.getElementById("corsi-list").innerHTML = openT(a.open) + (a.closed||[]).map(closedT).join("");
+  var G  = {name:"Alessandra Gomboso", role:"Formazione obbligatoria", email:"agomboso@fondazioneosf.it", phone:"0434 361470 int. 432 · WhatsApp 0434 1697650"};
+  var EC = {name:"Elisabetta Carnelos", role:"Transizione industriale", email:"ecarnelos@fondazioneosf.it", phone:"0434 361470"};
+  var LC = {name:"dott.ssa Lorella Costalunga", role:"Apprendistato", email:"apprendisti.fvg@fondazioneosf.it", phone:"0434 362430"};
+  var SC = {name:"Segreteria corsi", role:"PercoRSIC", email:"infocorsi@fondazioneosf.it", phone:"0434 361470"};
+  var CONTACTS = { "sicurezza":G, "antincendio":G, "primo-soccorso":G, "attrezzature":G, "haccp":G,
+    "sicurezza-rsi-welfare":SC, "competenze-digitali":EC, "competenze-sostegno-cambiamento":EC,
+    "competenze-transizione-industriale":EC, "apprendistato":LC };
+  var RUBRICA = [G, EC, LC, SC];
+  var c = CONTACTS[slug] || G;
+  var selEl = document.getElementById("ref-select");
+  if (selEl) selEl.innerHTML = RUBRICA.map(function(p){ return '<option'+(p.name===c.name?" selected":"")+'>'+esc(p.name)+'</option>'; }).join("");
+  var ini = c.name.replace("dott.ssa ","").split(" ").map(function(w){ return w.charAt(0); }).slice(0,2).join("").toUpperCase();
+  var rc = document.getElementById("ref-card");
+  if (rc) rc.innerHTML = '<div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:white;">'
+    + '<div style="width:44px;height:44px;border-radius:50%;background:var(--green-tint);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">'+esc(ini)+'</div>'
+    + '<div style="flex:1;font-size:13px;"><b style="display:block;color:var(--ink);font-size:14px;">'+esc(c.name)+'</b><span class="muted">'+esc(c.role)+' · '+esc(c.email)+' · '+esc(c.phone)+'</span></div>'
+    + '<button class="ghost">Cambia</button></div>';
+})();
+</script>
 </body>
 </html>

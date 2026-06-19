@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Media (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #bd1d2e; --green-bright: #e2434f; --green-tint: #fbe9eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    input[type=text] { font-family: var(--font); font-size: 14px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: white; color: var(--ink); }
+    input:focus { outline: 2px solid var(--green-tint); border-color: var(--green); }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { margin-bottom: 24px; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .muted { color: var(--muted); }
+    .media-layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .media-layout { grid-template-columns: 1fr; } }
+    .folders { position: sticky; top: 16px; }
+    .folders h3 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .folders h3 button { padding: 1px 9px; font-size: 16px; line-height: 1; }
+    .folder-btn { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: transparent; border: 0; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .folder-btn:hover { background: var(--bg); }
+    .folder-btn.active { background: var(--green-tint); color: var(--green); }
+    .folder-btn .cnt { color: var(--muted); font-weight: 400; font-size: 12px; }
+    .folder-btn.active .cnt { color: var(--green); }
+    .dropzone { display: block; border: 2px dashed var(--line); border-radius: var(--radius-md); padding: 26px; text-align: center; color: var(--muted); font-size: 14px; background: var(--bg); cursor: pointer; }
+    .dropzone:hover { border-color: var(--green-bright); }
+    .tabs { display: flex; gap: 6px; margin: 16px 0 12px; flex-wrap: wrap; }
+    .tab { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .tab.active { background: var(--green); color: white; border-color: var(--green); }
+    .tab .cnt { opacity: .7; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .media-card { background: white; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; }
+    .media-card:hover { border-color: var(--green-bright); }
+    .media-card__thumb { aspect-ratio: 1; background: var(--surface); display: grid; place-items: center; overflow: hidden; color: var(--muted); }
+    .media-card__pdf { display: grid; place-items: center; gap: 2px; }
+    .media-card__pdf span:first-child { font-size: 40px; line-height: 1; }
+    .media-card__pdf span:last-child { font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+    .media-card__meta { padding: 8px 10px; font-size: 12px; }
+    .media-card__meta b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .media-card__tags { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .empty { text-align: center; padding: 40px; color: var(--muted); }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .footnote { font-size: 13px; color: var(--muted); max-width: 860px; margin-top: 24px; line-height: 1.6; }
+    .footnote b { color: var(--ink); }
+    .footnote code { background: var(--surface); padding: 1px 6px; border-radius: 3px; font-size: 12px; color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>🖼️ Media</b>. Libreria di foto e documenti (PDF) del sito: carica, organizza in cartelle e riusa ovunque (hero, brochure, loghi…).
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link active" href="mockup-media.html">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link" href="mockup-form-contatto.html">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <h1>Media library</h1>
+      <p class="sub">Foto e documenti (PDF) del sito. Carica nuovi file, organizzali in cartelle e riusali ovunque.</p>
+    </div>
+
+    <div class="media-layout">
+
+      <!-- ===================== CARTELLE ===================== -->
+      <aside class="folders">
+        <div class="card">
+          <h3>Cartelle <button class="ghost" title="Nuova cartella">＋</button></h3>
+          <button class="folder-btn active" data-folder=""><span>Tutte</span><span class="cnt">14</span></button>
+          <button class="folder-btn" data-folder="home"><span>home</span><span class="cnt">1</span></button>
+          <button class="folder-btn" data-folder="chi-siamo"><span>chi-siamo</span><span class="cnt">2</span></button>
+          <button class="folder-btn" data-folder="scuola-professionale"><span>scuola-professionale</span><span class="cnt">5</span></button>
+          <button class="folder-btn" data-folder="formazione-lavoro"><span>formazione-lavoro</span><span class="cnt">1</span></button>
+          <button class="folder-btn" data-folder="formazione-imprese"><span>formazione-imprese</span><span class="cnt">1</span></button>
+          <button class="folder-btn" data-folder="servizi-alla-persona"><span>servizi-alla-persona</span><span class="cnt">1</span></button>
+          <button class="folder-btn" data-folder="loghi"><span>loghi</span><span class="cnt">3</span></button>
+          <button class="folder-btn" data-folder="news"><span>news</span><span class="cnt">0</span></button>
+          <button class="folder-btn" data-folder="generale"><span>generale</span><span class="cnt">0</span></button>
+        </div>
+      </aside>
+
+      <!-- ===================== LIBRERIA ===================== -->
+      <div>
+        <div class="card" style="margin-bottom: 16px;">
+          <input type="text" id="media-search" placeholder="🔍 Cerca per nome, titolo, alt…" autocomplete="off" style="margin-bottom: 12px;" />
+          <label class="dropzone">Trascina foto o PDF qui, oppure <u>clicca per scegliere</u>. Verranno taggati nella cartella selezionata.</label>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-type="all">Tutti <span class="cnt">(14)</span></button>
+          <button class="tab" data-type="image">🖼️ Immagini <span class="cnt">(9)</span></button>
+          <button class="tab" data-type="svg">🔷 SVG / loghi <span class="cnt">(3)</span></button>
+          <button class="tab" data-type="pdf">📄 Documenti <span class="cnt">(2)</span></button>
+        </div>
+
+        <div class="media-grid" id="media-grid">
+
+          <div class="media-card" data-type="image" data-folder="home" data-name="home-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#bd1d2e,#e2434f);"></div>
+            <div class="media-card__meta"><b>home-hero.jpg</b><div class="media-card__tags">home</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="chi-siamo" data-name="fondazione-osf-sede">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#475569,#94a3b8);"></div>
+            <div class="media-card__meta"><b>fondazione-osf-sede.jpg</b><div class="media-card__tags">chi-siamo</div></div>
+          </div>
+
+          <div class="media-card" data-type="pdf" data-folder="chi-siamo" data-name="bilancio-2025">
+            <div class="media-card__thumb"><div class="media-card__pdf"><span>📄</span><span>PDF</span></div></div>
+            <div class="media-card__meta"><b>bilancio-esercizio-2025.pdf</b><div class="media-card__tags">chi-siamo</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="scuola-professionale" data-name="panettiere-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#f59e0b,#fbbf24);"></div>
+            <div class="media-card__meta"><b>panettiere-pasticcere-gelatiere-hero.jpg</b><div class="media-card__tags">scuola-professionale</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="scuola-professionale" data-name="panettiere-piano">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#facc15,#ca8a04);"></div>
+            <div class="media-card__meta"><b>panettiere-pasticcere-gelatiere-piano.jpg</b><div class="media-card__tags">scuola-professionale</div></div>
+          </div>
+
+          <div class="media-card" data-type="pdf" data-folder="scuola-professionale" data-name="panettiere-brochure">
+            <div class="media-card__thumb"><div class="media-card__pdf"><span>📄</span><span>PDF</span></div></div>
+            <div class="media-card__meta"><b>panettiere-pasticcere-gelatiere-brochure-2026.pdf</b><div class="media-card__tags">scuola-professionale</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="scuola-professionale" data-name="graphic-designer-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#7c3aed,#a78bfa);"></div>
+            <div class="media-card__meta"><b>graphic-designer-hero.jpg</b><div class="media-card__tags">scuola-professionale</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="scuola-professionale" data-name="meccanico-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#0f766e,#2dd4bf);"></div>
+            <div class="media-card__meta"><b>meccanico-auto-moto-hero.jpg</b><div class="media-card__tags">scuola-professionale</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="formazione-lavoro" data-name="piazza-gol-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#2563eb,#60a5fa);"></div>
+            <div class="media-card__meta"><b>piazza-gol-hero.jpg</b><div class="media-card__tags">formazione-lavoro</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="formazione-imprese" data-name="sicurezza-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#dc2626,#f87171);"></div>
+            <div class="media-card__meta"><b>sicurezza-hero.jpg</b><div class="media-card__tags">formazione-imprese</div></div>
+          </div>
+
+          <div class="media-card" data-type="image" data-folder="servizi-alla-persona" data-name="disabilita-hero">
+            <div class="media-card__thumb" style="background: linear-gradient(135deg,#9333ea,#c084fc);"></div>
+            <div class="media-card__meta"><b>servizi-disabilita-hero.jpg</b><div class="media-card__tags">servizi-alla-persona</div></div>
+          </div>
+
+          <div class="media-card" data-type="svg" data-folder="loghi" data-name="logo-regione-fvg">
+            <div class="media-card__thumb" style="background: #ffffff; border-bottom: 1px solid var(--line-soft);">🏛️</div>
+            <div class="media-card__meta"><b>logo-regione-fvg.svg</b><div class="media-card__tags">loghi</div></div>
+          </div>
+
+          <div class="media-card" data-type="svg" data-folder="loghi" data-name="logo-gol">
+            <div class="media-card__thumb" style="background: #ffffff; border-bottom: 1px solid var(--line-soft);">🔷</div>
+            <div class="media-card__meta"><b>logo-gol.svg</b><div class="media-card__tags">loghi</div></div>
+          </div>
+
+          <div class="media-card" data-type="svg" data-folder="loghi" data-name="logo-fondazione-osf">
+            <div class="media-card__thumb" style="background: #ffffff; border-bottom: 1px solid var(--line-soft); color: var(--green); font-size: 28px;">◆</div>
+            <div class="media-card__meta"><b>logo-fondazione-osf.svg</b><div class="media-card__tags">loghi</div></div>
+          </div>
+
+        </div>
+
+        <div class="empty" id="media-empty" style="display:none;">Nessun file in questa cartella.</div>
+      </div>
+
+    </div>
+
+    <p class="footnote">
+      File nel bucket <code>media</code> + tabella <code>media</code> (titolo · alt · caption · tag/cartella · dimensioni). Cliccando una card si apre il
+      <b>dettaglio</b> (modifica titolo/alt/caption/tag, anteprima, <b>copia link pubblico</b>, elimina). Le <b>cartelle</b> sono dei tag: spostare un file
+      lo ri-tagga, eliminare una cartella non cancella i file. Gli stessi media si selezionano poi nei vari editor (hero, brochure, loghi) tramite il selettore «Cambia da Media».
+    </p>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var folder = "", type = "all";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".media-card"));
+  var search = document.getElementById("media-search");
+  var empty = document.getElementById("media-empty");
+  function norm(s) { return (s || "").toLowerCase(); }
+  function render() {
+    var q = norm(search.value.trim()), shown = 0;
+    cards.forEach(function (c) {
+      var okF = !folder || c.dataset.folder === folder;
+      var okT = type === "all" || c.dataset.type === type;
+      var okQ = !q || norm(c.dataset.name).indexOf(q) > -1 || norm(c.textContent).indexOf(q) > -1;
+      var vis = okF && okT && okQ;
+      c.style.display = vis ? "" : "none";
+      if (vis) shown++;
+    });
+    empty.style.display = shown ? "none" : "";
+  }
+  document.querySelectorAll(".folder-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".folder-btn").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active"); folder = b.dataset.folder; render();
+    });
+  });
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active"); type = b.dataset.type; render();
+    });
+  });
+  search.addEventListener("input", render);
+})();
+</script>
+</body>
+</html>

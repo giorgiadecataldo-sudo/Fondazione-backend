@@ -21,9 +21,14 @@
 export interface FieldDef {
   key: string;
   label: string;
-  kind: "text" | "textarea" | "richtext" | "list" | "image" | "file";
+  // "richtext" = single-line-ish HTML with the <br/> affordance (rendered as a
+  // textarea, used for titles). "wysiwyg" = full TipTap rich body (bold/lists/
+  // links/images), rendered via RichTextEditor — used for long prose like a
+  // course's "Cosa imparerai".
+  kind: "text" | "textarea" | "richtext" | "wysiwyg" | "select" | "list" | "image" | "file";
   hint?: string;
   itemFields?: FieldDef[];   // for kind=list
+  options?: { value: string; label: string }[];   // for kind=select
   rows?: number;             // for textarea
   fallbackSrc?: string;      // for kind=image — URL shown when no media is selected
 }

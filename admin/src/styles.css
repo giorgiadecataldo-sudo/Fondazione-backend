@@ -1,8 +1,8 @@
 /* --- Tokens (mirror the public site) --- */
 :root {
-  --green: #0d6332;
-  --green-bright: #47ae33;
-  --green-tint: #e9f3eb;
+  --green: #bd1d2e;
+  --green-bright: #e2434f;
+  --green-tint: #fbe9eb;
   --ink: #111;
   --muted: #6b6b6b;
   --line: #e5e5e5;
@@ -35,14 +35,14 @@ button:hover { background: var(--surface); }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: .5; cursor: not-allowed; }
 button.primary { background: var(--green); color: white; border-color: var(--green); }
-button.primary:hover { background: #094a25; }
+button.primary:hover { background: #951725; }
 button.danger { background: var(--danger); color: white; border-color: var(--danger); }
 button.ghost { background: transparent; }
 /* ghost+primary (e.g. the selected media tag/filter pill): without this the
    later .ghost{background:transparent} wins over .primary's green at equal
    specificity, leaving white text on the white card. Bump specificity. */
 button.ghost.primary { background: var(--green); color: #fff; border-color: var(--green); }
-button.ghost.primary:hover { background: #094a25; }
+button.ghost.primary:hover { background: #951725; }
 
 input[type=text], input[type=email], input[type=password], input[type=tel], input[type=number], input[type=url], select, textarea {
   font-family: var(--font); font-size: 14px;

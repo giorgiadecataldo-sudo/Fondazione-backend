@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione OSF · Admin · Form di contatto (anteprima)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #bd1d2e; --green-bright: #e2434f; --green-tint: #fbe9eb;
+      --ink: #111; --muted: #6b6b6b;
+      --line: #e5e5e5; --line-soft: #efefef;
+      --surface: #f5f5f0; --bg: #fafaf7;
+      --danger: #c0392b; --warn: #c08a1e;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --font: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Alexandria", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 14px; border-radius: var(--radius-sm); }
+    button.primary { background: var(--green); color: white; border-color: var(--green); }
+    button.primary:hover { background: #951725; }
+    .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--green); cursor: pointer; font-weight: 600; }
+    .linklike.danger { color: var(--danger); }
+    input { font-family: var(--font); }
+    .shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid var(--line); padding: 24px 0; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
+    .sidebar__brand { padding: 0 24px 24px; border-bottom: 1px solid var(--line-soft); }
+    .sidebar__brand__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--green); }
+    .sidebar__brand__sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .sidebar__nav { padding: 16px 0; }
+    .sidebar__section { padding: 14px 24px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sidebar__sep { border: 0; border-top: 1px solid var(--line-soft); margin: 10px 24px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+    .sidebar__link:hover { background: var(--surface); text-decoration: none; }
+    .sidebar__link.active { background: var(--green-tint); border-left-color: var(--green); color: var(--green); }
+    .main { padding: 28px 36px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; }
+    .page-head p.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+    .table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    .table tr:hover td { background: var(--bg); }
+    .table .actions { white-space: nowrap; text-align: right; }
+    .muted { color: var(--muted); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+    .badge--gray { background: var(--line); color: var(--muted); margin-right: 4px; }
+    .mockup-banner { background: #fff3d6; color: #8c6c00; border-bottom: 1px solid #f0d68a; padding: 10px 24px; font-size: 13px; font-weight: 600; text-align: center; }
+    .footnote { font-size: 13px; color: var(--muted); max-width: 820px; margin-top: 24px; line-height: 1.6; }
+    .footnote b { color: var(--ink); }
+    .footnote code { background: var(--surface); padding: 1px 6px; border-radius: 3px; font-size: 12px; color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  ⚠️ Anteprima statica — voce <b>📝 Form di contatto</b>. Elenco dei moduli del sito: campi, email di destinazione, risposta automatica e posizionamento.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand__name">Fondazione OSF</div>
+      <div class="sidebar__brand__sub">Admin</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Contenuto</div>
+      <a class="sidebar__link" href="mockup-media.html">🖼️ Media</a>
+      <a class="sidebar__link" href="mockup-pagine.html">📄 Pagine</a>
+      <a class="sidebar__link" href="#">📰 Blog</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Corsi</div>
+      <a class="sidebar__link" href="mockup.html">🎓 Scuola professionale</a>
+      <a class="sidebar__link" href="mockup-formazione-lavoro.html">💼 Formazione per il lavoro</a>
+      <a class="sidebar__link" href="mockup-imprese.html">🏭 Formazione per le imprese</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Moduli sito</div>
+      <a class="sidebar__link" href="mockup-menu-sito.html">🧭 Menù sito</a>
+      <a class="sidebar__link" href="#">❓ FAQ</a>
+      <a class="sidebar__link" href="#">📢 Banner</a>
+      <a class="sidebar__link active" href="mockup-form-contatto.html">📝 Form di contatto</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Legale</div>
+      <a class="sidebar__link" href="#">📜 Policy</a>
+      <a class="sidebar__link" href="#">🛡️ Registro consensi</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Richieste</div>
+      <a class="sidebar__link" href="#">📥 Lead</a>
+      <a class="sidebar__link" href="mockup-newsletter.html">✉️ Iscritti newsletter</a>
+      <hr class="sidebar__sep" />
+      <div class="sidebar__section">Sistema</div>
+      <a class="sidebar__link" href="#">🗺️ Sitemap</a>
+      <a class="sidebar__link" href="mockup-impostazioni.html">⚙️ Impostazioni sito</a>
+      <a class="sidebar__link" href="#">👥 Utenti</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>Form di contatto</h1>
+        <p class="sub">Moduli del sito: campi, email di destinazione, risposta automatica e posizionamento.</p>
+      </div>
+      <button class="primary">+ Nuovo form</button>
+    </div>
+
+    <div class="card" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email destinazione</th>
+            <th>Posizionamento</th>
+            <th>Attivo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Form Contatti</b><div class="muted" style="font-size:12px;">/contatti · <code style="font-size:11px;">ct-form</code></div></td>
+            <td><a href="mailto:info@fondazioneosf.it">info@fondazioneosf.it</a></td>
+            <td><span class="badge badge--gray">Pagina Contatti</span></td>
+            <td><input type="checkbox" checked style="width:auto;" /></td>
+            <td class="actions"><a href="mockup-form-contatto-edit.html">Modifica</a> · <button type="button" class="linklike danger">Elimina</button></td>
+          </tr>
+          <tr>
+            <td><b>Newsletter</b><div class="muted" style="font-size:12px;">home · <code style="font-size:11px;">nl-form</code> · solo Email</div></td>
+            <td><span class="muted">— iscrizione mailing list</span></td>
+            <td><span class="badge badge--gray">Home</span></td>
+            <td><input type="checkbox" checked style="width:auto;" /></td>
+            <td class="actions"><a href="mockup-form-contatto-edit.html">Modifica</a> · <button type="button" class="linklike danger">Elimina</button></td>
+          </tr>
+          <tr>
+            <td><b>Candidatura «Lavora con noi»</b><div class="muted" style="font-size:12px;">/chi-siamo/lavora-con-noi · Nome · Email · Telefono · Posizione · CV · Messaggio</div></td>
+            <td><a href="mailto:info@fondazioneosf.it">info@fondazioneosf.it</a></td>
+            <td><span class="badge badge--gray">Lavora con noi</span> <span class="muted" style="font-size:12px;">reclutamento</span></td>
+            <td><input type="checkbox" checked style="width:auto;" /></td>
+            <td class="actions"><a href="mockup-form-contatto-edit.html">Modifica</a> · <button type="button" class="linklike danger">Elimina</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">
+      Ogni form salva su <code>contact_forms</code> + <code>contact_form_routing</code> (email di destinazione e copia). Gli invii arrivano in
+      <b>📥 Lead</b> con tracciamento del consenso. Clicca <b>Modifica</b> per impostarne campi, risposta automatica e posizionamento.
+      I form di candidatura («Lavora con noi») si gestiscono nella loro pagina, non qui.
+    </p>
+
+  </main>
+</div>
+
+</body>
+</html>
